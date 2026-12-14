@@ -1494,11 +1494,44 @@ we invite you to our wedding</p>
     'May your home always be warm, your table full, and your love easy.',
     'Here’s to the two of you, and every adventure still ahead.',
     'Congratulations! May each year together be sweeter than the last.',
-    'So happy for you both. Sending all our love for the big day.'
+    'So happy for you both. Sending all our love for the big day.',
+    'Celebrating you from afar today, and raising a cup to Hari & Minnu.',
+    'Can’t be there in person, but my heart is right beside you two.',
+    'Miles away, cheering the loudest. Congratulations, you two!',
+    'Sending hugs across the distance and wishing you the happiest day.',
+    'Wherever I am on the day, I’ll be smiling for you both.',
+    'May your love grow quieter, deeper and kinder with every year.',
+    'Wishing you patience on the hard days and laughter on all the others.',
+    'May you always find home in each other, wherever life takes you.',
+    'Here’s to inside jokes, shared playlists and a lifetime of yes.',
+    'May your adventures be many and your arguments be short.',
+    'Blessings on your marriage: health, happiness and a house full of love.',
+    'May God bless you both with joy, peace and a long life together.',
+    'May every chapter ahead be even better than the story so far.',
+    'Wishing you endless cups of tea and conversations that never run out.',
+    'To two wonderful people: may your forever be full of little moments.',
+    'Wishing you both a love that feels like coming home every single day.',
+    'May the cats approve of every decision you make together. Congratulations!',
+    'Two tiny paws and two happy hearts: what a family. Congratulations!',
+    'May your home always have a sunny windowsill and a sleepy cat on it.',
+    'Purrfect together. Wishing you a lifetime of happiness!',
+    'So much love to Hari & Minnu. May today be the first of many joys.',
+    'Congratulations! May your life together be as beautiful as your story.'
   ];
-  let wishIdea = 0;
+  // Shuffled once per visit and stepped through without repeats; a reshuffle never starts with the last wish shown.
+  const shuffled = (list) => {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+    return copy;
+  };
+  let wishQueue = shuffled(wishIdeas), lastWish = '';
   $('wand').addEventListener('click', () => {
-    $('guest-wish').value = wishIdeas[wishIdea++ % wishIdeas.length];
+    if (!wishQueue.length) {
+      wishQueue = shuffled(wishIdeas);
+      if (wishQueue[0] === lastWish) wishQueue.push(wishQueue.shift());
+    }
+    lastWish = wishQueue.shift();
+    $('guest-wish').value = lastWish;
     $('guest-wish').focus();
   });
   const showWish = (name, wish, date, atTop = true) => {
