@@ -223,6 +223,15 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .cd-unit{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
   .cd-unit+.cd-unit{border-left:1px solid #f6efe633}
   .cd-num{font:400 clamp(32px,10vw,44px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
+  /* Split-flap-style roll: each digit sits in a fixed clipped slot; only digits that change roll. */
+  .cd-digits{display:inline-flex}
+  .cd-digit{position:relative;display:inline-block;overflow:hidden;line-height:1.12;block-size:1.12em}
+  .cd-face{display:block}
+  .cd-face.out,.cd-face.in{animation:cd-roll-out .23s cubic-bezier(.2,.8,.2,1) both}
+  .cd-face.out{position:absolute;inset:0}
+  .cd-face.in{animation-name:cd-roll-in}
+  @keyframes cd-roll-out{to{transform:translateY(-100%);opacity:.2}}
+  @keyframes cd-roll-in{from{transform:translateY(100%);opacity:.2}}
   .cd-label{padding-left:.18em;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#f6efe6d9}
   .calendar{width:min(312px,100%);max-width:100%;margin:12px auto 0;padding:8px clamp(8px,3vw,16px) 16px;overflow:hidden;border-radius:10px;background:var(--cream);color:var(--ink)}
   .calendar table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
@@ -1379,8 +1388,45 @@ we invite you to our wedding</p>
       $('countdown-block').hidden = !left;
       if (!left) { clearInterval(timer); return; }
       const days = Math.floor(left/86400), hours = Math.floor(left/3600)%24, minutes = Math.floor(left/60)%60, seconds = left%60;
-      for (const [unit,value] of Object.entries({days,hours,minutes,seconds})) document.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2,'0');
+      const values = {days,hours,minutes,seconds};
+      const animate = !rollPaused && countdownOnScreen && motionEnabled() && !document.hidden;
+      for (const [unit,value] of Object.entries(values)) renderUnit(document.querySelector(`[data-unit="${unit}"]`), String(value).padStart(2,'0'), animate);
+      rollPaused = false;
     }
+    // One readable value for assistive tech; the rolling digit faces are decorative.
+    function renderUnit(slot, text, animate) {
+      if (slot.dataset.value === text) return;
+      const label = slot.querySelector('.visually-hidden'), digits = slot.querySelector('.cd-digits');
+      const previous = slot.dataset.value || '';
+      slot.dataset.value = text;
+      if (!label || !digits || !animate || previous.length !== text.length) {
+        const sr = document.createElement('span'); sr.className = 'visually-hidden'; sr.textContent = text;
+        const row = document.createElement('span'); row.className = 'cd-digits'; row.setAttribute('aria-hidden','true');
+        row.append(...[...text].map((digit) => {
+          const cell = document.createElement('span'); cell.className = 'cd-digit';
+          const face = document.createElement('span'); face.className = 'cd-face'; face.textContent = digit;
+          cell.append(face); return cell;
+        }));
+        slot.replaceChildren(sr, row);
+        return;
+      }
+      label.textContent = text;
+      [...text].forEach((digit, index) => {
+        if (previous[index] === digit) return;
+        const cell = digits.children[index];
+        cell.querySelectorAll('.cd-face.out').forEach((face) => face.remove());
+        const current = cell.querySelector('.cd-face');
+        current.className = 'cd-face out';
+        current.addEventListener('animationend', () => current.remove(), {once:true});
+        const next = document.createElement('span'); next.className = 'cd-face in'; next.textContent = digit;
+        next.addEventListener('animationend', () => next.classList.remove('in'), {once:true});
+        cell.prepend(next);
+      });
+    }
+    let countdownOnScreen = false, rollPaused = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { countdownOnScreen = entry.isIntersecting; }).observe($('countdown-block'));
+    // Coming back to the tab shows the current value straight away instead of replaying missed ticks.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && timer) { rollPaused = true; tick(); } });
     if (ceremony.getTime() > Date.now()) timer = setInterval(tick,1000);
     tick();
   } else console.error('The countdown is unavailable until a valid ceremony start is configured.');
