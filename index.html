@@ -641,7 +641,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
 we invite you to our wedding</p>
         <div class="calendar" id="calendar" hidden></div>
         <div class="countdown" id="countdown-block" hidden>
-          <h3 class="label" id="countdown-title">Countdown to the reception</h3>
+          <h3 class="label" id="countdown-title">Countdown to the wedding ceremony</h3>
           <p class="countdown-units" id="countdown" role="timer" aria-labelledby="countdown-title">
             <span class="cd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-label">Days</span></span>
             <span class="cd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-label">Hours</span></span>
@@ -1346,17 +1346,21 @@ we invite you to our wedding</p>
     });
     $('calendar').classList.toggle('calendar-months', tables.length > 1);
     $('calendar').replaceChildren(...tables); $('calendar').hidden = false;
+  } else console.error('The calendar is unavailable until a valid reception start is configured.');
+
+  // Counts down to the wedding ceremony; once it has started the countdown hides (it never falls back to the reception).
+  if (ceremony) {
     let timer;
     function tick() {
-      const left = Math.max(0,Math.ceil((reception.getTime()-Date.now())/1000));
+      const left = Math.max(0,Math.ceil((ceremony.getTime()-Date.now())/1000));
       $('countdown-block').hidden = !left;
       if (!left) { clearInterval(timer); return; }
       const days = Math.floor(left/86400), hours = Math.floor(left/3600)%24, minutes = Math.floor(left/60)%60, seconds = left%60;
       for (const [unit,value] of Object.entries({days,hours,minutes,seconds})) document.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2,'0');
     }
-    if (reception.getTime() > Date.now()) timer = setInterval(tick,1000);
+    if (ceremony.getTime() > Date.now()) timer = setInterval(tick,1000);
     tick();
-  } else console.error('Reception countdown and calendar are unavailable until a valid reception start is configured.');
+  } else console.error('The countdown is unavailable until a valid ceremony start is configured.');
 
   // Add to calendar: one .ics per event with a valid start; a missing or invalid end falls back to two hours.
   const icsEvents = [['ceremony',ceremony,'Wedding ceremony'],['reception',reception,'Wedding reception']]
