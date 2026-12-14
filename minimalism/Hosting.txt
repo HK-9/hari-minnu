@@ -111,3 +111,5 @@ Don't reuse them outside this invitation without checking that licence.
 
 Names font: Corinthia by Robert Leuschke (SIL Open Font License 1.1),
 self-hosted in fonts/ with its licence in fonts/Corinthia-OFL.txt.
+Cover names font: Cormorant Garamond by Christian Thalmann (SIL Open Font
+License 1.1), self-hosted in fonts/ with fonts/CormorantGaramond-OFL.txt.
