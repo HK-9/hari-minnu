@@ -74,7 +74,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .hero .motes svg{color:var(--on-wine);opacity:.28;width:clamp(.65rem,2vw,1.15rem)}
   .hero .motes svg:nth-child(1){inset:23% auto auto 8%}.hero .motes svg:nth-child(2){inset:17% 8% auto auto}.hero .motes svg:nth-child(3){inset:47% 10% auto auto}.hero .motes svg:nth-child(4){inset:58% auto auto 7%}
   .hero-ornament{width:82px;height:auto;margin-bottom:12px;color:var(--gold)}
-  .save-date{font:600 15px/1.4 var(--serif);letter-spacing:.14em;text-transform:uppercase}
+  .save-date{font:400 clamp(26px,8vw,34px)/1.15 "Italiana","Didot",var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
   .envelope{--envelope-width:min(64.2%,300px);position:relative;width:var(--envelope-width);aspect-ratio:283/328;margin-top:30.6%;perspective:650px;isolation:isolate}
   .envelope-back,.envelope-front,.flap{position:absolute;inset:42.7% 0 0;border-radius:4px}
   .envelope-back{z-index:10;background:#5f6b2e;box-shadow:0 17px 24px #4a541f42}
@@ -96,13 +96,12 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .envelope-stamp svg{position:relative;z-index:1;width:62%;overflow:visible;filter:drop-shadow(0 1px 0 #fff3c899) drop-shadow(0 -1px 0 #5a3c1166)}
   .stamp-heart{fill:#e8789f;stroke:#fff3f6;stroke-width:1.2;transform-box:fill-box;transform-origin:50% 60%}
   .hero-heading{margin-top:24%;width:100%}
-  .hero h1{position:relative;display:flex;flex-direction:column;align-items:center;gap:19px}
+  .hero h1{position:relative;display:flex;flex-direction:column;align-items:center;gap:19px;margin-top:-14px}
   .hero h1:focus{outline:none}
   .hero h1 .name{position:relative;z-index:1;padding:0 .12em;font:400 clamp(60px,17.5vw,76px)/1.12 "Corinthia","Snell Roundhand","Segoe Script",cursive;letter-spacing:0;color:var(--on-wine);font-synthesis:none}
   /* Pull the second name up so Hari, the ampersand and Minnu sit evenly. */
   .hero h1 .name[data-name="1"]{margin-top:-.34em}
   .hero h1 .big-amp{position:absolute;top:37%;left:50%;translate:-50% -50%;font:italic 100px/1 Georgia,serif;color:#4a102021}
-  .hero-copy{margin-top:22px;font-size:.95rem}
 
   /* Cards */
   .card-section{position:relative;width:88%;max-width:420px;margin:0 auto}
@@ -190,10 +189,10 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .venue{display:flex;flex-direction:column;align-items:center;text-align:center}
   .venue h3{font:700 16px/1.3 var(--serif);letter-spacing:.03em;text-transform:uppercase}
   .venue p{max-width:250px;margin-top:8px;font-size:12px;line-height:1.65;color:var(--on-wine-soft);white-space:pre-line;overflow-wrap:anywhere}
-  .venue-art{width:100%;max-width:338px;height:auto;margin-top:12px;border-radius:15px;box-shadow:0 4px 10px #4a10201f}
-  .venue-map{display:block;width:338px;max-width:100%;height:268px;margin:12px auto 0;border:1px solid var(--ink);border-radius:15px;background:var(--light);box-shadow:0 4px 10px #4a10201f}
-  .directions{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:8px 20px;border-radius:999px;color:#4a1020b8;font-size:.875rem;font-weight:600;text-decoration:none;color:var(--on-wine-soft);transition:transform .2s var(--ease)}
-  .directions:hover{transform:scale(1.03);color:var(--on-wine)}
+  .venue-art{width:calc(100% - 14px);max-width:calc(338px - 14px);height:auto;margin:24px auto 7px;border-radius:12px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px #4a102033,0 18px 30px -18px #4a102073}
+  .venue-map{display:block;width:calc(338px - 14px);max-width:calc(100% - 14px);height:268px;margin:24px auto 7px;border:0;border-radius:12px;background:var(--light);box-shadow:0 0 0 6px var(--paper),0 0 0 7px #4a102033,0 18px 30px -18px #4a102073}
+  .directions{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:8px 22px;border:1px solid #4a102040;border-radius:999px;color:var(--ink);font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+  .directions:hover{background:#4a10200d;border-color:var(--ink)}
   .directions svg{width:16px;height:16px;flex:none}
 
   /* Dress code */
@@ -327,7 +326,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   }
   @media(min-width:768px){
     .page{max-width:900px;border-inline:1px solid #4a102022}
-    .hero-ornament{width:104px}.save-date{font-size:18px}
+    .hero-ornament{width:104px}.save-date{font-size:42px;letter-spacing:.18em}
     .envelope{--envelope-width:min(64.2%,380px)}.letter{border-width:8px}
     .hero h1 .name{font-size:92px}.hero h1 .big-amp{font-size:128px}
     .card-section{max-width:560px}
@@ -340,7 +339,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     .times dd{font-size:20px}.countdown p{font-size:1.125rem}
     .calendar table{width:330px}.calendar th{font-size:11px}.calendar td{height:34px;font-size:13px}
     .calendar .marked{width:30px;height:28px;font-size:12px}
-    .venue p{max-width:440px;font-size:14px}.venue-art{max-width:560px}.venue-map{width:560px;height:380px}.directions{font-size:1rem}
+    .venue p{max-width:440px;font-size:14px}.venue-art{max-width:calc(560px - 14px)}.venue-map{width:calc(560px - 14px);height:380px}.directions{font-size:.875rem}
     .dress-section{gap:20px;padding:48px 40px}.dress-section h2{font-size:26px}.dress-section p{font-size:1rem}
     .swatches{gap:24px}.swatches li{width:48px;height:48px}
     .timeline{gap:40px 32px}.tl-time{font-size:17px}.tl-text{font-size:15px}
@@ -539,7 +538,6 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     </div>
     <div class="hero-heading">
       <h1 id="names" tabindex="-1"><span class="name" data-name="0">Name One</span><span class="big-amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span><span class="name" data-name="1">Name Two</span></h1>
-      <p class="hero-copy">Our wedding &amp; reception &middot; <span data-wedding-date>[Wedding date]</span></p>
     </div>
   </header>
 
@@ -873,8 +871,6 @@ we invite you to our wedding</p>
   all('[data-name]').forEach((el) => { el.textContent = WEDDING.names[Number(el.dataset.name)]; });
   if (WEDDING.inviteLine) $('invite-line').textContent = WEDDING.inviteLine;
   if (WEDDING.closingNote) $('closing-note').textContent = WEDDING.closingNote;
-  const weddingDay = ceremony || reception;
-  if (weddingDay) all('[data-wedding-date]').forEach((el) => { el.textContent = dateText(weddingDay); });
   for (const [key,date] of [['ceremony',ceremony],['reception',reception]]) {
     for (const block of all(`[data-event="${key}"]`)) {
       if (!date) { block.hidden = true; continue; }
