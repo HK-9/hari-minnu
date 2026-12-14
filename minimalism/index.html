@@ -10,7 +10,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4f1220">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,11 +21,11 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   /* Corinthia (SIL Open Font License, fonts/Corinthia-OFL.txt), self-hosted for the couple's names. */
   @font-face{font-family:"Corinthia";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/corinthia-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   @font-face{font-family:"Corinthia";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/corinthia-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  :root{color-scheme:light;--ink:#4a1020;--accent:#7d1f35;--velvet:#6e1b2f;--violet:#9a3349;--light:#f8ecee;--paper:#fcf8f3;--line:#dfbcc2;--cream:#f6efe6;--cream-soft:#f6efe6bf;--wine:#6b1a2c;--on-wine:#f6efe6;--on-wine-soft:#f6efe6c2;--gold:#b0894a;--serif:"Bodoni MT","Iowan Old Style",Georgia,serif;--sans:system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
+  :root{color-scheme:light;--ink:#4a1020;--accent:#7d1f35;--velvet:#6e1b2f;--violet:#9a3349;--light:#f8ecee;--paper:#fcf8f3;--line:#dfbcc2;--cream:#f6efe6;--cream-soft:#f6efe6bf;--wine:#ffffff;--on-wine:#4a1020;--on-wine-soft:#4a1020c2;--gold:#b0894a;--serif:"Bodoni MT","Iowan Old Style",Georgia,serif;--sans:system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .6 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  body{margin:0;color:var(--on-wine);background:#4f1220;font:1rem/1.6 var(--sans)}
+  body{margin:0;color:var(--on-wine);background:#fff;font:1rem/1.6 var(--sans)}
   h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
   h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
   h2{font-size:20px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
@@ -66,7 +66,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .sample{font-size:.875rem;color:#7a4552;margin-top:1rem}
 
   /* Page frame */
-  .page{position:relative;isolation:isolate;max-width:480px;margin:auto;overflow-x:clip;background:var(--grain),var(--wine);background-size:240px;background-blend-mode:multiply}
+  .page{position:relative;isolation:isolate;max-width:480px;margin:auto;overflow-x:clip;background:var(--wine)}
   .page>*{position:relative;z-index:1}
   .float{display:block;pointer-events:none}
   .decor{position:absolute;z-index:20;display:block;pointer-events:none}
@@ -102,7 +102,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .hero h1{position:relative;display:flex;flex-direction:column;align-items:center;gap:19px}
   .hero h1:focus{outline:none}
   .hero h1 .name{position:relative;z-index:1;padding:0 .12em;font:400 clamp(60px,17.5vw,76px)/1.12 "Corinthia","Snell Roundhand","Segoe Script",cursive;letter-spacing:0;color:var(--on-wine);font-synthesis:none}
-  .hero h1 .big-amp{position:absolute;top:37%;left:50%;translate:-50% -50%;font:italic 100px/1 Georgia,serif;color:#f6efe62b}
+  .hero h1 .big-amp{position:absolute;top:37%;left:50%;translate:-50% -50%;font:italic 100px/1 Georgia,serif;color:#4a102021}
   .hero-copy{margin-top:22px;font-size:.95rem}
   .hero .sample{max-width:28ch;margin-inline:auto;color:var(--on-wine-soft)}
 
@@ -185,7 +185,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .calendar-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;padding:0 8px;border:0;background:none;color:var(--cream);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
   .date-note{font-size:.875rem;color:var(--cream-soft)}
   .rsvp-row{display:flex;justify-content:center;margin-top:24px}
-  .rsvp-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 28px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font-size:13px;letter-spacing:.025em;text-transform:uppercase;transition:transform .2s var(--ease)}
+  .rsvp-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 28px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font-size:13px;letter-spacing:.025em;text-transform:uppercase;transition:transform .2s var(--ease)}
   .rsvp-button:hover{transform:scale(1.03)}
 
   /* Venues */
@@ -194,7 +194,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .venue h3{font:700 16px/1.3 var(--serif);letter-spacing:.03em;text-transform:uppercase}
   .venue p{max-width:250px;margin-top:8px;font-size:12px;line-height:1.65;color:var(--on-wine-soft);white-space:pre-line;overflow-wrap:anywhere}
   .venue-art{width:100%;max-width:338px;height:auto;margin-top:12px;border-radius:15px;box-shadow:0 4px 10px #4a10201f}
-  .venue-map{display:block;width:338px;max-width:100%;height:268px;margin:12px auto 0;border:1px solid #f6efe659;border-radius:15px;background:var(--light);box-shadow:0 4px 10px #4a10201f}
+  .venue-map{display:block;width:338px;max-width:100%;height:268px;margin:12px auto 0;border:1px solid var(--ink);border-radius:15px;background:var(--light);box-shadow:0 4px 10px #4a10201f}
   .directions{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:8px 20px;border-radius:999px;color:#4a1020b8;font-size:.875rem;font-weight:600;text-decoration:none;color:var(--on-wine-soft);transition:transform .2s var(--ease)}
   .directions:hover{transform:scale(1.03);color:var(--on-wine)}
   .directions svg{width:16px;height:16px;flex:none}
@@ -205,7 +205,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .dress-section p{font-size:.875rem}
   .swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:0;list-style:none}
   .swatches li{width:40px;height:40px;border-radius:50%;background:var(--swatch);box-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a}
-  .swatches li.pale{border:1.5px solid #f6efe673}
+  .swatches li.pale{border:1.5px solid #4a102030}
 
   /* Schedule */
   .schedule-section{margin:16px auto}
@@ -329,7 +329,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     .gift-dialog{margin:auto;border-radius:16px}
   }
   @media(min-width:768px){
-    .page{max-width:900px;border-inline:1px solid #0000004d}
+    .page{max-width:900px;border-inline:1px solid #4a102022}
     .hero-ornament{width:104px}.save-date{font-size:18px}
     .envelope{--envelope-width:min(64.2%,380px)}.letter{border-width:8px}
     .hero h1 .name{font-size:92px}.hero h1 .big-amp{font-size:128px}
