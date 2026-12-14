@@ -108,6 +108,3 @@ Flower artwork (flowers/*.webp): watercolour hydrangea decorations licensed
 by the invitation's owner for this card, recoloured from blue to the
 card's lavender. The small gift-box pieces are crops of the same images.
 Don't reuse them outside this invitation without checking that licence.
-
-Names font: Corinthia by Robert Leuschke (SIL Open Font License 1.1),
-self-hosted in fonts/ with its licence in fonts/Corinthia-OFL.txt.
