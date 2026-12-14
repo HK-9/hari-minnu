@@ -83,6 +83,14 @@ Fields (as stored in the `wedding.details` JSON)
      `{color: '#9a7fb4', name: 'Lilac'}`. Use an empty list to hide them.
    - Each `schedule` entry is [time, activity, optional icon]. Icons are
      'rings', 'glasses', 'cake', or 'music'.
+   - `story` is the "Our story" timeline: a list of chapters
+     `{title, date, text, photo: {src, alt}}`, where only `text` (or a
+     title) is needed. Without a saved list, the card shows the default
+     chapters; an empty list hides the section, as does `showStory: false`.
+     `storyFinale` is the closing line on the burgundy card after the last
+     chapter. Set `metOn` (YYYY-MM-DD) to show a "Since we met" counter;
+     leave it empty to hide it. Edit all of these under Our story in the
+     admin panel; chapter photos upload to the `story/` folder.
    - `giftNote` is shown when guests open the gift box.
    - Set `music` to an audio file you can publish (upload it in the admin
      panel). Music is opt-in; the spinning music

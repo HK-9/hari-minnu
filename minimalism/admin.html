@@ -43,7 +43,7 @@
   .field{display:grid;gap:.35rem;min-width:0}
   .field>span,.label{font-size:.8125rem;font-weight:600;color:var(--ink)}
   .hint{font-size:.8125rem;color:var(--ink-soft)}
-  input[type=text],input[type=email],input[type=url],input[type=password],input[type=time],input[type=datetime-local],input:not([type]),select,textarea{width:100%;min-height:42px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.9375rem;transition:border-color .15s,box-shadow .15s}
+  input[type=text],input[type=email],input[type=url],input[type=password],input[type=time],input[type=date],input[type=datetime-local],input:not([type]),select,textarea{width:100%;min-height:42px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.9375rem;transition:border-color .15s,box-shadow .15s}
   textarea{min-height:84px;resize:vertical;line-height:1.5}
   input:hover,select:hover,textarea:hover{border-color:#b39fc2}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #60458026}
@@ -134,6 +134,14 @@
   @media (max-width:639px){.schedule-row{grid-template-columns:96px minmax(0,1fr) auto}.schedule-row select{grid-column:1/3}}
   .empty{padding:1rem;border:1px dashed var(--line);border-radius:8px;color:var(--ink-soft);font-size:.875rem;text-align:center}
   .add-row{margin-top:.875rem}
+  .story-list{display:grid;gap:.875rem;list-style:none;padding:0;margin-top:.75rem}
+  .story-list:empty{display:none}
+  .story-row{display:grid;gap:.875rem;padding:1rem;border:1px solid var(--line-soft);border-radius:10px;background:#fff}
+  .story-row-head{display:flex;align-items:center;gap:.5rem}
+  .story-row-head strong{margin-right:auto;font-family:var(--serif);font-size:1.0625rem;font-weight:400}
+  .story-photo{display:grid;grid-template-columns:72px minmax(0,1fr);gap:.875rem;align-items:start}
+  .story-photo .thumb{width:72px;aspect-ratio:1}
+  .story-photo .media-actions{margin-top:0}
 
   /* Media */
   .envelope-grid{display:grid;gap:1.25rem}
@@ -234,6 +242,7 @@
       <ol>
         <li><a href="#sec-couple">Couple &amp; wording</a></li>
         <li><a href="#sec-events">Ceremony &amp; reception</a></li>
+        <li><a href="#sec-story">Our story</a></li>
         <li><a href="#sec-dress">Dress code</a></li>
         <li><a href="#sec-schedule">Schedule</a></li>
         <li><a href="#sec-photos">Photos</a></li>
@@ -291,6 +300,19 @@
           <label class="field"><span>Directions link</span><input type="url" data-path="reception.map" data-url placeholder="Optional. Built from the address if empty"></label>
         </div>
         <div class="map-preview" data-map-preview="reception"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Reception map preview" hidden></iframe><p class="hint">Add the venue address to show a map on the card.</p></div>
+      </section>
+
+      <section class="panel" id="sec-story" aria-labelledby="h-story">
+        <div class="panel-head"><div><h2 id="h-story">Our story</h2><p>Chapters appear in this order on a timeline between the event card and the gallery. Photos are optional; chapters without one get a numbered ornament.</p></div></div>
+        <label class="toggle" style="margin-bottom:1.25rem"><input type="checkbox" data-path="showStory" data-bool><span><strong>Show “Our story” on the invitation</strong><span class="hint">Turn off to hide the whole section. Your chapters below are kept.</span></span></label>
+        <label class="field" style="max-width:280px"><span>The day you met</span><input type="date" data-path="metOn" id="met-on"><small class="hint">Shows a “Since we met” counter in years, months and days. Leave empty to hide it.</small></label>
+        <hr class="divider">
+        <h3>Chapters</h3>
+        <ol class="story-list" id="story-list"></ol>
+        <p class="empty" id="story-empty">No chapters. The story section stays hidden until you add one.</p>
+        <button type="button" class="btn quiet small add-row" id="add-chapter">Add chapter</button>
+        <hr class="divider">
+        <label class="field"><span>Closing line</span><textarea data-path="storyFinale" maxlength="300" rows="2"></textarea><small class="hint">Shown on a burgundy card with the two cats after the last chapter. Leave empty to skip it.</small></label>
       </section>
 
       <section class="panel" id="sec-dress" aria-labelledby="h-dress">
@@ -427,6 +449,14 @@
   const $ = (id) => document.getElementById(id);
   const BUCKET = 'wedding-media';
   const ICONS = [['', 'No icon'], ['rings', 'Rings'], ['glasses', 'Glasses'], ['cake', 'Cake'], ['music', 'Music']];
+  // Same defaults as the card (index.html SAMPLE_WEDDING) so an unsaved story edits what guests already see.
+  const DEFAULT_STORY = [
+    ['A glance', 'Some stories begin with a hello. Ours began with a glance in a quiet corridor, when two strangers crossed paths without knowing that life had something beautiful planned for them.'],
+    ['Friendship', 'What started as a little curiosity slowly blossomed into friendship, endless conversations and a love that stood the test of time and distance.'],
+    ['Home', 'Through different cities, years of waiting, countless little adventures and two tiny paws that made our world a little fuller, we found home in each other.'],
+    ['Forever', 'Five years later, here we are, turning all those little moments into one beautiful forever.']
+  ].map(([title, text]) => ({title, date: '', text, photo: {src: '', alt: ''}}));
+  const DEFAULT_FINALE = 'A chance encounter, a thousand memories, and a lifetime yet to come.';
   const config = window.WEDDING_SUPABASE;
 
   function showOnly(id) { for (const view of ['signin', 'setup-error', 'app']) $(view).hidden = view !== id; }
@@ -488,6 +518,13 @@
     for (const key of ['dressColors', 'schedule', 'photos']) if (!Array.isArray(d[key])) d[key] = [];
     d.preview = d.preview !== false;
     d.showSchedule = d.showSchedule !== false;
+    d.showStory = d.showStory !== false;
+    d.metOn = typeof d.metOn === 'string' ? d.metOn : '';
+    const text = (value) => typeof value === 'string' ? value : '';
+    d.story = Array.isArray(d.story)
+      ? d.story.filter((chapter) => chapter && typeof chapter === 'object').map((chapter) => ({title: text(chapter.title), date: text(chapter.date), text: text(chapter.text), photo: {src: text(chapter.photo?.src), alt: text(chapter.photo?.alt)}}))
+      : clone(DEFAULT_STORY);
+    if (typeof d.storyFinale !== 'string') d.storyFinale = DEFAULT_FINALE;
     d.timeZone ||= 'Asia/Kolkata';
     return d;
   }
@@ -518,7 +555,7 @@
       input.value = times[input.dataset.time] = isoToLocal(getPath(draft, input.dataset.time), zone);
       input.removeAttribute('aria-invalid');
     }
-    renderColors(); renderSchedule(); renderEnvelope(); renderGallery(); renderMusic(); renderBrand(); renderMaps();
+    renderColors(); renderSchedule(); renderStory(); renderEnvelope(); renderGallery(); renderMusic(); renderBrand(); renderMaps();
   }
   // Same rule as the card: strip brackets; untouched sample placeholders count as empty.
   const realText = (value) => {
@@ -600,6 +637,55 @@
     }));
     $('schedule-empty').hidden = draft.schedule.length > 0;
   }
+  function renderStory() {
+    const story = draft.story;
+    const field = (label, control) => { const wrap = document.createElement('label'); wrap.className = 'field'; const span = document.createElement('span'); span.textContent = label; wrap.append(span, control); return wrap; };
+    $('story-list').replaceChildren(...story.map((chapter, index) => {
+      const li = document.createElement('li'); li.className = 'story-row';
+      const n = index + 1;
+      const head = document.createElement('div'); head.className = 'story-row-head';
+      const name = document.createElement('strong'); name.textContent = `Chapter ${n}`;
+      const move = (step) => { story.splice(index + step, 0, ...story.splice(index, 1)); renderStory(); markDirty(); $('story-list').children[index + step]?.querySelector(`[aria-label^="Move chapter"]:not(:disabled)`)?.focus(); };
+      const up = iconButton(`Move chapter ${n} earlier`, '↑', () => move(-1)); up.disabled = index === 0;
+      const down = iconButton(`Move chapter ${n} later`, '↓', () => move(1)); down.disabled = index === story.length - 1;
+      head.append(name, up, down, iconButton(`Remove chapter ${n}`, '✕', () => { story.splice(index, 1); renderStory(); markDirty(); }, 'danger'));
+      const input = (key, max, placeholder) => {
+        const el = document.createElement('input'); el.value = chapter[key]; el.maxLength = max; el.placeholder = placeholder; el.dataset.chapter = key;
+        el.addEventListener('input', () => { chapter[key] = el.value; el.removeAttribute('aria-invalid'); markDirty(); });
+        return el;
+      };
+      const meta = document.createElement('div'); meta.className = 'row two';
+      meta.append(field('Title (optional)', input('title', 40, 'A glance')), field('Date (optional)', input('date', 40, 'Leave empty to skip')));
+      const text = document.createElement('textarea'); text.value = chapter.text; text.maxLength = 700; text.rows = 4; text.dataset.chapter = 'text';
+      text.addEventListener('input', () => { chapter.text = text.value; text.removeAttribute('aria-invalid'); markDirty(); });
+      const photo = document.createElement('div'); photo.className = 'story-photo';
+      const thumb = document.createElement('div'); thumb.className = 'thumb'; thumb.innerHTML = '<span class="thumb-empty">Ornament</span>';
+      setThumb(thumb, chapter.photo.src, chapter.photo.alt);
+      const side = document.createElement('div'); side.className = 'field';
+      const actions = document.createElement('div'); actions.className = 'media-actions';
+      const pick = document.createElement('label'); pick.className = 'btn quiet small'; pick.textContent = chapter.photo.src ? 'Replace photo' : 'Add photo';
+      const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.className = 'visually-hidden'; file.setAttribute('aria-label', `Photo for chapter ${n}`);
+      pick.append(file);
+      const note = document.createElement('p'); note.className = 'upload-progress'; note.setAttribute('role', 'status');
+      file.addEventListener('change', async () => {
+        const chosen = file.files[0]; if (!chosen) return;
+        progress(note, 'Uploading…');
+        try { chapter.photo.src = await upload(chosen, 'story'); renderStory(); markDirty(); progress($('story-list').children[index].querySelector('.upload-progress'), 'Uploaded. Describe it, then save.'); }
+        catch (error) { progress(note, error.message, 'error'); }
+        file.value = '';
+      });
+      actions.append(pick);
+      if (chapter.photo.src) actions.append(Object.assign(document.createElement('button'), {type: 'button', className: 'btn danger small', textContent: 'Remove photo', onclick: () => { chapter.photo.src = ''; chapter.photo.alt = ''; renderStory(); markDirty(); }}));
+      const alt = document.createElement('input'); alt.value = chapter.photo.alt; alt.maxLength = 160; alt.placeholder = 'Describe the photo'; alt.hidden = !chapter.photo.src;
+      alt.setAttribute('aria-label', `Chapter ${n} photo description`);
+      alt.addEventListener('input', () => { chapter.photo.alt = alt.value; markDirty(); });
+      side.append(actions, alt, note);
+      photo.append(thumb, side);
+      li.append(head, meta, field('Text', text), photo);
+      return li;
+    }));
+    $('story-empty').hidden = story.length > 0;
+  }
   function setThumb(container, src, alt = '') {
     const empty = container.querySelector('.thumb-empty');
     let img = container.querySelector('img');
@@ -670,6 +756,10 @@
   $('add-schedule').addEventListener('click', () => {
     draft.schedule.push(['', '', '']); renderSchedule(); markDirty();
     $('schedule').lastElementChild?.querySelector('input').focus();
+  });
+  $('add-chapter').addEventListener('click', () => {
+    draft.story.push({title: '', date: '', text: '', photo: {src: '', alt: ''}}); renderStory(); markDirty();
+    $('story-list').lastElementChild?.querySelector('input').focus();
   });
 
   /* ---------- Uploads ---------- */
@@ -784,9 +874,18 @@
     if (email.value.trim() && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email.value.trim())) flag(email, 'Check the reply email address.');
     const start = times['reception.starts'], end = times['reception.ends'];
     if (start && end && end <= start) flag(document.querySelector('[data-time="reception.ends"]'), 'The reception must end after it starts.');
+    if (draft.metOn) {
+      const today = isoToLocal(new Date().toISOString(), validZone(draft.timeZone) ? draft.timeZone : 'UTC').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.metOn)) flag($('met-on'), 'Choose the day you met from the date picker.');
+      else if (draft.metOn > today) flag($('met-on'), 'The day you met can’t be in the future.');
+    }
+    draft.story.forEach((chapter, index) => {
+      const row = $('story-list').children[index];
+      if (chapter.photo.src && !chapter.title.trim() && !chapter.text.trim()) flag(row.querySelector('[data-chapter="text"]'), `Add a title or text for chapter ${index + 1}, or remove it.`);
+    });
     return problems;
   }
-  const mediaUrls = (details) => [details.envelopePhotos?.back?.src, details.envelopePhotos?.front?.src, details.music, ...(details.photos || []).map((photo) => photo.src)]
+  const mediaUrls = (details) => [details.envelopePhotos?.back?.src, details.envelopePhotos?.front?.src, details.music, ...(details.photos || []).map((photo) => photo.src), ...(details.story || []).map((chapter) => chapter.photo?.src)]
     .filter((url) => typeof url === 'string' && url.startsWith(publicPrefix));
   async function save() {
     const problems = validate();
@@ -803,6 +902,10 @@
     for (const key of ['rsvpUrl', 'guestbookUrl', 'replyEmail']) details[key] = (details[key] || '').trim();
     details.dressColors = details.dressColors.filter((swatch) => swatch.color);
     details.schedule = details.schedule.filter(([time, text]) => time || text?.trim()).map(([time, text, icon]) => icon ? [time, text.trim(), icon] : [time, text.trim()]);
+    details.story = details.story
+      .map(({title, date, text, photo}) => ({title: title.trim(), date: date.trim(), text: text.trim(), photo: {src: photo.src, alt: photo.src ? photo.alt.trim() : ''}}))
+      .filter((chapter) => chapter.title || chapter.text);
+    details.storyFinale = details.storyFinale.trim();
     const {error} = await db.from('wedding').upsert({id: 1, details});
     if (error) {
       console.error(error);

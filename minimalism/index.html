@@ -131,6 +131,46 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .event-venue::before{content:"";display:block;width:32px;height:1px;margin:6px auto 14px;background:#f6efe659}
   .event-address{max-width:28ch;margin-top:-4px;font:400 14px/1.5 var(--sans);color:#f6efe6d9;overflow-wrap:anywhere}
 
+  /* Our story */
+  .story-section{display:flex;flex-direction:column;align-items:center;width:min(100% - 32px,760px);margin:0 auto;padding:64px 0 16px;color:var(--ink);text-align:center}
+  .story-section .label{padding-left:.2em;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .story-ornament{width:70px;margin-bottom:14px;color:var(--gold)}
+  .since{display:grid;justify-items:center;gap:14px;margin-top:26px}
+  .since-units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,264px);margin:0}
+  .since .cd-unit+.cd-unit{border-left-color:#4a102026}
+  .since .cd-num{font-size:clamp(30px,9vw,40px);color:var(--ink)}
+  .since .cd-label{color:#4a1020d9}
+  .story-track{position:relative;width:100%;margin-top:40px;text-align:left}
+  .story-thread{position:absolute;top:6px;bottom:0;left:15px;width:2px;translate:-50% 0;pointer-events:none}
+  .story-thread::before,.story-thread-fill{content:"";position:absolute;inset:0;border-radius:2px}
+  .story-thread::before{background:#4a10201c}
+  .story-thread-fill{background:linear-gradient(var(--accent),var(--ink));transform-origin:top;scale:1 var(--story-progress,1)}
+  .story-paws{position:absolute;inset:0}
+  .story-paw{position:absolute;left:50%;width:13px;max-width:none;height:13px;color:var(--accent);opacity:0;translate:calc(-50% + var(--dx,0px)) -50%;rotate:180deg;scale:.5;transition:opacity .45s var(--ease),scale .45s var(--ease)}
+  .story-paw.on{opacity:.45;scale:1}
+  .story-paw.lead{opacity:1}
+  .story-chapters{display:grid;gap:28px;margin:0;padding:0;list-style:none}
+  .chapter{position:relative;min-width:0;padding-left:38px}
+  .chapter.has-cat{margin-top:26px}
+  .chapter-node{position:absolute;left:15px;top:30px;width:13px;height:13px;translate:-50% 0;border:2px solid var(--accent);border-radius:50%;background:#fff;transition:background-color .5s var(--ease)}
+  .chapter.is-in .chapter-node{background:var(--accent)}
+  .chapter-card{position:relative;padding:22px 20px 24px;border:1px solid #4a10201f;border-radius:14px;background:var(--paper);box-shadow:0 16px 30px -24px #4a102066}
+  .chapter-photo{margin:-8px -6px 18px;overflow:hidden;border-radius:10px;aspect-ratio:4/3;background:var(--light)}
+  .chapter-photo img{width:100%;height:100%;object-fit:cover}
+  .chapter-art{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .chapter-num{font:400 34px/1 "Italiana","Didot",var(--serif);letter-spacing:.04em;color:var(--accent)}
+  .chapter-art svg{width:52px;color:var(--gold)}
+  .chapter-title{font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-wrap:balance}
+  .chapter-date{margin-top:6px;font:italic 400 15px/1.4 var(--serif);color:#4a1020d9}
+  .chapter-text{margin-top:10px;font:400 17px/1.7 var(--serif);color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty;white-space:pre-line}
+  .chapter-title+.chapter-text{margin-top:12px}
+  .cat-peek{position:absolute;top:-30px;right:22px;width:60px;color:var(--ink);pointer-events:none;--cat-detail:var(--paper)}
+  .story-finale{width:min(100%,520px);margin-top:44px;padding:32px 26px 34px;border-radius:14px;background:var(--ink);color:var(--cream);box-shadow:4px 4px 10px #00000040}
+  .finale-cats{width:84px;margin:0 auto 18px;color:var(--cream);--cat-detail:var(--ink)}
+  .finale-text{font:italic 400 clamp(19px,5.4vw,23px)/1.5 var(--serif);text-wrap:balance}
+  .story-animate .chapter,.story-animate .story-finale{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+  .story-animate .chapter.is-in,.story-animate .story-finale.is-in{opacity:1;translate:none}
+
   /* Gallery */
   .gallery-section{display:flex;flex-direction:column;align-items:center;padding:40px 24px}
   .coverflow{position:relative;width:100%;max-width:380px;height:340px;margin-top:20px;touch-action:pan-y}
@@ -349,6 +389,17 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     .card-invite{font-size:20px}
     .events{grid-template-columns:1fr 1fr}
     .event-time{font-size:34px}
+    .story-section{padding-top:80px}
+    .story-thread{left:50%}
+    .story-chapters{gap:0}
+    .chapter{width:50%;padding:0 44px 0 0}
+    .chapter:nth-child(even){margin-left:50%;padding:0 0 0 44px}
+    .chapter+.chapter{margin-top:-36px}
+    .chapter.has-cat:not(:first-child){margin-top:-10px}
+    .chapter-node{left:auto;right:0;translate:50% 0}
+    .chapter:nth-child(even) .chapter-node{left:0;right:auto;translate:-50% 0}
+    .chapter-card{min-height:180px;padding:26px 26px 28px}
+    .chapter:nth-child(odd) .cat-peek{right:auto;left:22px}
     .coverflow{max-width:600px;height:520px}.cf-arrow{display:grid}
     .calendar{width:362px}.calendar th{font-size:11px}.calendar td{height:34px;font-size:13px}
     .calendar .marked{width:30px;height:28px;font-size:12px}
@@ -468,6 +519,17 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     <symbol id="ornament" viewBox="0 0 66 23"><path d="M2 14c10-7 18-7 27 1m35-1c-10-7-18-7-27 1M15 10Q11 3 6 5q0 5 9 5m36 0q4-7 9-5 0 5-9 5" fill="none" stroke="currentColor"/><use href="#star" x="28" y="4" width="10" height="10"/></symbol>
     <symbol id="loose-petal" viewBox="0 0 24 24"><path d="M4 20C3 10 11 3 21 3c-1 9-7 17-17 17Z" fill="currentColor"/><path d="M5 19c4-5 8-8 12-11" fill="none" stroke="var(--light)" stroke-width="1"/></symbol>
     <symbol id="heart" viewBox="0 0 30 28"><path d="M15 27C6 20 1 15 1 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-5 11-14 18Z" fill="currentColor"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 12.5c-3.4 0-6.4 3.1-6.4 5.9 0 2 1.6 3.1 3.4 3.1 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.8 0 3.4-1.1 3.4-3.1 0-2.8-3-5.9-6.4-5.9Z"/><ellipse cx="4.6" cy="10.4" rx="2.1" ry="2.6" transform="rotate(-18 4.6 10.4)"/><ellipse cx="9" cy="5.6" rx="2.2" ry="2.8" transform="rotate(-6 9 5.6)"/><ellipse cx="15" cy="5.6" rx="2.2" ry="2.8" transform="rotate(6 15 5.6)"/><ellipse cx="19.4" cy="10.4" rx="2.1" ry="2.6" transform="rotate(18 19.4 10.4)"/></g></symbol>
+    <!-- A cat peeking over a card edge, in the seal's solid-silhouette style. The edge sits at y=40. -->
+    <symbol id="cat-peek" viewBox="0 0 80 46">
+      <path d="M13 40c0-14 8-24 27-24s27 10 27 24Z" fill="currentColor"/>
+      <path d="M17 28 15 5l18 13Zm46 0 2-23-18 13Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M20 13l1 9 6-4Zm40 0-1 9-6-4Z" fill="#c79691" opacity=".75"/>
+      <path d="M27 30q4 3.4 8 0m10 0q4 3.4 8 0" fill="none" stroke="var(--cat-detail,#f2dee3)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M37.6 34.6h4.8L40 37.4Z" fill="#c79691"/>
+      <path d="M16 46c0-5 3-8 7.5-8S31 41 31 46Zm33 0c0-5 3-8 7.5-8S64 41 64 46Z" fill="currentColor"/>
+      <path d="M21 42v3m4-3v3m29-3v3m4-3v3" stroke="var(--cat-detail,#f2dee3)" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="icon-rings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="19" cy="29" r="11"/><circle cx="30" cy="29" r="11"/><path d="m30 13 4-5 4 5-4 5Z"/></g></symbol>
     <symbol id="icon-glasses" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 8h11l-1 11a4.5 4.5 0 0 1-9 0Zm5.5 15.5V38m-5 0h10M27 8h11l-1 11a4.5 4.5 0 0 1-9 0Zm5.5 15.5V38m-5 0h10M11 14h9.5m7 0H37"/></g></symbol>
@@ -603,6 +665,27 @@ we invite you to our wedding</p>
       </div>
     </div>
     <div class="rsvp-row"><button type="button" class="rsvp-button" id="rsvp-open" hidden>Confirm attendance</button></div>
+  </section>
+
+  <section class="story-section" id="story" aria-labelledby="story-title" hidden>
+    <svg class="story-ornament" viewBox="0 0 66 23" aria-hidden="true"><use href="#ornament"/></svg>
+    <h2 id="story-title">Our story</h2>
+    <div class="since" id="since" hidden>
+      <h3 class="label" id="since-title">Since we met</h3>
+      <p class="since-units" role="group" aria-labelledby="since-title">
+        <span class="cd-unit"><span class="cd-num" data-since="years">0</span><span class="cd-label" data-since-label="years">Years</span></span>
+        <span class="cd-unit"><span class="cd-num" data-since="months">0</span><span class="cd-label" data-since-label="months">Months</span></span>
+        <span class="cd-unit"><span class="cd-num" data-since="days">0</span><span class="cd-label" data-since-label="days">Days</span></span>
+      </p>
+    </div>
+    <div class="story-track" id="story-track">
+      <div class="story-thread" aria-hidden="true"><span class="story-thread-fill"></span><span class="story-paws" id="story-paws"></span></div>
+      <ol class="story-chapters" id="story-chapters"></ol>
+    </div>
+    <div class="story-finale" id="story-finale" hidden>
+      <svg class="finale-cats" viewBox="0 0 156 89" aria-hidden="true"><use href="#cat-pair"/></svg>
+      <p class="finale-text" id="story-finale-text"></p>
+    </div>
   </section>
 
   <section class="gallery-section" aria-labelledby="gallery-title">
@@ -756,6 +839,17 @@ we invite you to our wedding</p>
   const SAMPLE_WEDDING = {
     preview: true,
     showSchedule: true,
+    showStory: true,
+    // The day the couple met, as YYYY-MM-DD. Empty hides the "Since we met" counter.
+    metOn: '',
+    // Our story chapters: optional title and date, the text, and an optional photo {src, alt}.
+    story: [
+      {title: 'A glance', date: '', text: 'Some stories begin with a hello. Ours began with a glance in a quiet corridor, when two strangers crossed paths without knowing that life had something beautiful planned for them.', photo: {src: '', alt: ''}},
+      {title: 'Friendship', date: '', text: 'What started as a little curiosity slowly blossomed into friendship, endless conversations and a love that stood the test of time and distance.', photo: {src: '', alt: ''}},
+      {title: 'Home', date: '', text: 'Through different cities, years of waiting, countless little adventures and two tiny paws that made our world a little fuller, we found home in each other.', photo: {src: '', alt: ''}},
+      {title: 'Forever', date: '', text: 'Five years later, here we are, turning all those little moments into one beautiful forever.', photo: {src: '', alt: ''}}
+    ],
+    storyFinale: 'A chance encounter, a thousand memories, and a lifetime yet to come.',
     names: ['Name One', 'Name Two'],
     timeZone: 'Asia/Kolkata',
     inviteLine: 'Together with our families,\nwe invite you to our wedding',
@@ -796,6 +890,16 @@ we invite you to our wedding</p>
     for (const key of ['timeZone','inviteLine','dressCode','rsvpUrl','guestbookUrl','replyEmail','music','giftNote','closingNote']) merged[key] = pick(key, isText);
     merged.preview = pick('preview', (value) => typeof value === 'boolean');
     merged.showSchedule = pick('showSchedule', (value) => typeof value === 'boolean');
+    merged.showStory = pick('showStory', (value) => typeof value === 'boolean');
+    merged.metOn = pick('metOn', (value) => typeof value === 'string' && (!value || /^\d{4}-\d{2}-\d{2}$/.test(value)));
+    merged.storyFinale = pick('storyFinale', isText);
+    // No saved story yet: show the default chapters. An empty saved list hides the section.
+    merged.story = Array.isArray(details.story)
+      ? details.story.filter((chapter) => chapter && typeof chapter === 'object' && isText(chapter.text)).map((chapter) => ({
+          title: isText(chapter.title) ? chapter.title : '', date: isText(chapter.date) ? chapter.date : '', text: chapter.text,
+          photo: {src: isText(chapter.photo?.src) ? chapter.photo.src : '', alt: isText(chapter.photo?.alt) ? chapter.photo.alt : ''}
+        }))
+      : SAMPLE_WEDDING.story;
     merged.names = pick('names', (value) => Array.isArray(value) && value.length === 2 && value.every(isText));
     for (const key of ['dressColors','schedule','photos']) merged[key] = pick(key, Array.isArray);
     for (const key of ['ceremony','reception']) merged[key] = {...SAMPLE_WEDDING[key], ...(details[key] || {})};
@@ -940,6 +1044,104 @@ we invite you to our wedding</p>
 
   // The admin can hide the whole schedule card; it shows unless explicitly turned off.
   document.querySelector('.schedule-section').hidden = WEDDING.showSchedule === false;
+
+  // Our story: a thread draws down the timeline as you scroll, paw prints walk it, and chapters fade in.
+  const chapters = (WEDDING.story || []).filter((chapter) => chapter.text.trim() || chapter.title.trim());
+  $('story').hidden = WEDDING.showStory === false || !chapters.length;
+  if (!$('story').hidden) {
+    const catAt = Math.min(2, chapters.length - 1);
+    $('story-chapters').replaceChildren(...chapters.map((chapter, index) => {
+      const item = document.createElement('li'); item.className = 'chapter';
+      const node = document.createElement('span'); node.className = 'chapter-node'; node.setAttribute('aria-hidden','true');
+      const card = document.createElement('article'); card.className = 'chapter-card';
+      if (chapter.photo.src) {
+        const figure = document.createElement('figure'); figure.className = 'chapter-photo';
+        const image = new Image(); image.alt = chapter.photo.alt; image.loading = 'lazy'; image.decoding = 'async';
+        image.addEventListener('error', () => { console.warn('Could not load a story photo:', chapter.photo.src); figure.remove(); }, {once:true});
+        image.src = chapter.photo.src; figure.append(image); card.append(figure);
+      } else {
+        const art = document.createElement('div'); art.className = 'chapter-art'; art.setAttribute('aria-hidden','true');
+        const number = document.createElement('span'); number.className = 'chapter-num'; number.textContent = String(index + 1).padStart(2,'0');
+        art.append(number, useSymbol('ornament','0 0 66 23')); card.append(art);
+      }
+      if (chapter.title.trim()) { const title = document.createElement('h3'); title.className = 'chapter-title'; title.textContent = chapter.title.trim(); card.append(title); }
+      if (chapter.date.trim()) { const date = document.createElement('p'); date.className = 'chapter-date'; date.textContent = chapter.date.trim(); card.append(date); }
+      if (chapter.text.trim()) { const text = document.createElement('p'); text.className = 'chapter-text'; text.textContent = chapter.text.trim(); card.append(text); }
+      if (index === catAt) { item.classList.add('has-cat'); card.append(useSymbol('cat-peek','0 0 80 46',{class:'cat-peek','aria-hidden':'true'})); }
+      item.append(node, card);
+      return item;
+    }));
+    $('story-finale-text').textContent = (WEDDING.storyFinale || '').trim();
+    $('story-finale').hidden = !$('story-finale-text').textContent;
+
+    // Since we met: calendar years, months and days up to today at the venue.
+    const met = /^(\d{4})-(\d{2})-(\d{2})$/.exec(WEDDING.metOn || '');
+    if (met) {
+      const [ty, tm, td] = new Intl.DateTimeFormat('en-CA', {timeZone, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()).split('-').map(Number);
+      let years = ty - met[1], months = tm - met[2], days = td - met[3];
+      if (days < 0) { months--; days += new Date(Date.UTC(ty, tm - 1, 0)).getUTCDate(); }
+      if (months < 0) { years--; months += 12; }
+      if (years >= 0 && !Number.isNaN(years)) {
+        for (const [unit, value] of Object.entries({years, months, days})) {
+          document.querySelector(`[data-since="${unit}"]`).textContent = value;
+          document.querySelector(`[data-since-label="${unit}"]`).textContent = value === 1 ? unit.slice(0, -1) : unit;
+        }
+        $('since').hidden = false;
+      }
+    } else if (WEDDING.metOn) console.error('metOn must be a date like 2021-06-14.');
+
+    const track = $('story-track'), paws = $('story-paws');
+    const revealables = [...all('.chapter'), $('story-finale')];
+    let animate = false, queued = false;
+    function updateStory() {
+      queued = false;
+      const box = track.getBoundingClientRect();
+      const progress = animate ? Math.min(1, Math.max(0, (innerHeight * .62 - box.top) / box.height)) : 1;
+      track.style.setProperty('--story-progress', progress.toFixed(4));
+      let lead = null;
+      for (const paw of paws.children) { const on = Number(paw.dataset.at) <= progress; paw.classList.toggle('on', on); if (on) lead = paw; }
+      for (const paw of paws.children) paw.classList.toggle('lead', paw === lead && animate && progress < 1);
+    }
+    function layoutPaws() {
+      const height = track.offsetHeight, count = Math.max(3, Math.floor(height / 54));
+      const nodes = all('.chapter-node').map((node) => node.parentElement.offsetTop + node.offsetTop + node.offsetHeight / 2);
+      paws.replaceChildren(...Array.from({length: count}, (_, index) => {
+        const at = (index + .6) / count;
+        if (nodes.some((y) => Math.abs(y - at * height) < 16)) return null;
+        const paw = useSymbol('paw','0 0 24 24',{class:'story-paw'});
+        paw.dataset.at = at; paw.style.top = `${at * 100}%`; paw.style.setProperty('--dx', index % 2 ? '6px' : '-6px');
+        return paw;
+      }).filter(Boolean));
+      updateStory();
+    }
+    const requestStory = () => { if (!queued) { queued = true; requestAnimationFrame(updateStory); } };
+    const revealAll = () => revealables.forEach((element) => element.classList.add('is-in'));
+    function setStoryMotion() {
+      animate = motionEnabled() && 'IntersectionObserver' in window;
+      $('story').classList.toggle('story-animate', animate);
+      if (!animate) revealAll();
+      updateStory();
+    }
+    if ('IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, order) => {
+          entry.target.style.transitionDelay = `${order * 160}ms`;
+          entry.target.classList.add('is-in');
+          reveal.unobserve(entry.target);
+        });
+      }, {rootMargin: '0px 0px -12% 0px', threshold: .15});
+      revealables.forEach((element) => reveal.observe(element));
+    }
+    setStoryMotion();
+    layoutPaws();
+    if ('ResizeObserver' in window) {
+      let lastHeight = 0;
+      new ResizeObserver(() => { if (Math.abs(track.offsetHeight - lastHeight) > 8) { lastHeight = track.offsetHeight; layoutPaws(); } }).observe(track);
+    }
+    addEventListener('scroll', requestStory, {passive: true});
+    addEventListener('resize', requestStory);
+    motion.addEventListener('change', setStoryMotion);
+  }
   if (WEDDING.schedule.length) $('schedule').replaceChildren(...WEDDING.schedule.map(([clock,text,icon],index) => {
     const item = document.createElement('li'); item.style.setProperty('--i',index);
     const time = document.createElement('time'); time.className = 'tl-time'; time.dateTime = clock; time.textContent = clock;
