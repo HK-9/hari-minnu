@@ -106,7 +106,6 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .hero h1 .name[data-name="1"]{margin-top:-.34em}
   .hero h1 .big-amp{position:absolute;top:37%;left:50%;translate:-50% -50%;font:italic 100px/1 Georgia,serif;color:#4a102021}
   .hero-copy{margin-top:22px;font-size:.95rem}
-  .hero .sample{max-width:28ch;margin-inline:auto;color:var(--on-wine-soft)}
 
   /* Cards */
   .card-section{position:relative;width:88%;max-width:420px;margin:0 auto}
@@ -130,7 +129,6 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
 
   /* Gallery */
   .gallery-section{display:flex;flex-direction:column;align-items:center;padding:40px 24px}
-  .gallery-note{margin-top:8px;font-size:.875rem;color:var(--on-wine-soft)}
   .coverflow{position:relative;width:100%;max-width:380px;height:340px;margin-top:20px;touch-action:pan-y}
   .coverflow-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;perspective:1000px}
   .cf-slide{position:absolute;height:92%;aspect-ratio:var(--ratio,1.2);max-width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--light);box-shadow:0 20px 25px -5px #401a2333,0 8px 10px -6px #401a2326;transition:transform 1.1s ease-in-out,opacity 1.1s ease-in-out}
@@ -550,7 +548,6 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     <div class="hero-heading">
       <h1 id="names" tabindex="-1"><span class="name" data-name="0">Name One</span><span class="big-amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span><span class="name" data-name="1">Name Two</span></h1>
       <p class="hero-copy">Our wedding &amp; reception &middot; <span data-wedding-date>[Wedding date]</span></p>
-      <p class="sample" data-preview>Template preview &middot; Example event dates</p>
     </div>
   </header>
 
@@ -585,7 +582,6 @@ we invite you to our wedding</p>
 
   <section class="gallery-section" aria-labelledby="gallery-title">
     <h2 id="gallery-title">Photo gallery</h2>
-    <p class="gallery-note" data-gallery-note>Illustrations for now. Our photos will go here.</p>
     <div class="coverflow" id="coverflow" role="group" aria-roledescription="carousel" aria-labelledby="gallery-title">
       <button type="button" class="cf-arrow cf-prev" id="previous" aria-label="Previous photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
       <button type="button" class="cf-arrow cf-next" id="next" aria-label="Next photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
@@ -957,7 +953,6 @@ we invite you to our wedding</p>
     {symbol:'art-note', alt:'An illustrated stationery card with two cats and lilac flowers'}
   ];
   const slides = WEDDING.photos.length ? WEDDING.photos : demoSlides;
-  all('[data-gallery-note]').forEach((el) => { el.hidden = WEDDING.photos.length > 0 || !WEDDING.preview; });
   const viewer = $('gallery-viewer');
   const wrapSlide = (index) => (index + slides.length) % slides.length;
   let slideIndex = 0;
