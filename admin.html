@@ -247,7 +247,7 @@
         <li><a href="#sec-schedule">Schedule</a></li>
         <li><a href="#sec-photos">Photos</a></li>
         <li><a href="#sec-music">Music</a></li>
-        <li><a href="#sec-replies">RSVP &amp; guestbook</a></li>
+        <li><a href="#sec-replies">RSVP &amp; wishes</a></li>
         <li><a href="#sec-publish">Preview mode</a></li>
       </ol>
     </nav>
@@ -388,10 +388,10 @@
       </section>
 
       <section class="panel" id="sec-replies" aria-labelledby="h-replies-settings">
-        <div class="panel-head"><div><h2 id="h-replies-settings">RSVP &amp; guestbook</h2><p>Leave both links empty to collect RSVPs and wishes here, under Replies.</p></div></div>
+        <div class="panel-head"><div><h2 id="h-replies-settings">RSVP &amp; wishes</h2><p>Leave both links empty to collect RSVPs and wishes here, under Replies.</p></div></div>
         <div class="row two">
           <label class="field"><span>External RSVP form</span><input type="url" data-path="rsvpUrl" data-url placeholder="https://…"></label>
-          <label class="field"><span>External guestbook</span><input type="url" data-path="guestbookUrl" data-url placeholder="https://…"></label>
+          <label class="field"><span>External wishes link</span><input type="url" data-path="guestbookUrl" data-url placeholder="https://…"></label>
         </div>
         <label class="field"><span>Reply email</span><input type="email" data-path="replyEmail" data-email placeholder="you@example.com"><small class="hint">Optional backup: if Supabase can’t be reached, guests can reply by email instead.</small></label>
       </section>
@@ -415,7 +415,7 @@
         <div id="rsvp-body"><div class="loading-line"></div></div>
       </section>
       <section class="panel" aria-labelledby="h-wishes">
-        <div class="panel-head"><div><h2 id="h-wishes">Guestbook wishes</h2><p>Wishes are public on the card. Delete any you don’t want shown.</p></div></div>
+        <div class="panel-head"><div><h2 id="h-wishes">Wishes</h2><p>Wishes are public on the card. Delete any you don’t want shown.</p></div></div>
         <div id="wish-body"><div class="loading-line"></div></div>
       </section>
     </div>
@@ -1048,7 +1048,7 @@
     if (error) { $('wish-body').replaceChildren(errorNote(`Wishes couldn’t load: ${error.message}`)); return; }
     if (!data.length) {
       const empty = document.createElement('p'); empty.className = 'empty';
-      empty.textContent = 'No wishes yet. Messages from the card’s guestbook appear here.';
+      empty.textContent = 'No wishes yet. Wishes sent from the card appear here.';
       $('wish-body').replaceChildren(empty); return;
     }
     const list = document.createElement('ul'); list.className = 'wish-list';

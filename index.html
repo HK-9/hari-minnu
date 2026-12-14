@@ -302,6 +302,7 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .send:hover{transform:scale(1.05)}
   .form-message{margin-top:10px;font-size:.8125rem;overflow-wrap:anywhere}
   .guest-intro{margin-top:8px;font-size:.875rem;text-align:center}
+  .wish-lead{max-width:30ch;margin:10px auto 0;font:italic 400 17px/1.5 var(--serif);color:#4a1020d9;text-align:center;text-wrap:balance}
   .guest-link{display:flex;width:max-content;margin:16px auto 0}
   .wishes{display:grid;gap:12px;width:100%;max-width:600px;max-height:340px;margin:32px auto 0;padding:0 8px 0 0;overflow-y:auto;list-style:none;text-align:left}
   .wishes li{padding:16px;border:1px solid #4a102033;border-radius:8px;background:#4a102008;font-size:.875rem}
@@ -764,20 +765,21 @@ we invite you to our wedding</p>
   <section class="card-section guestbook-section" aria-labelledby="guestbook-title" data-live>
     <span class="decor guestbook-sprig" aria-hidden="true"><span class="float" style="--dur:5.8s;--delay:.5s"><img src="flowers/lavender-corner.webp" alt="" decoding="async"></span></span>
     <div class="card card-guestbook">
-      <h2 id="guestbook-title">Guestbook</h2>
+      <h2 id="guestbook-title">Wishes for us</h2>
+      <p class="wish-lead">Joining us or celebrating from afar, we’d love a note from you.</p>
       <p class="guest-intro" id="guest-intro" hidden></p>
-      <form class="guest-form" id="guestbook" hidden>
+      <form class="guest-form" id="guestbook" aria-label="Leave a wish" hidden>
         <label class="visually-hidden" for="guest-name">Your name</label>
         <input id="guest-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
-        <label class="visually-hidden" for="guest-wish">Your wishes</label>
-        <textarea id="guest-wish" name="wish" maxlength="1000" placeholder="Your wishes" required></textarea>
+        <label class="visually-hidden" for="guest-wish">Your wish</label>
+        <textarea id="guest-wish" name="wish" maxlength="1000" placeholder="Your wish" required></textarea>
         <div class="guest-actions">
           <button type="button" class="wand" id="wand" aria-label="Suggest a wish" title="Suggest a wish"><span aria-hidden="true">🪄</span></button>
-          <button type="submit" class="send">Send wishes</button>
+          <button type="submit" class="send">Leave a wish</button>
         </div>
         <p class="form-message" id="guest-message" role="status"></p>
       </form>
-      <a class="pill outline guest-link" id="guest-link" hidden>Open the guestbook</a>
+      <a class="pill outline guest-link" id="guest-link" hidden>Leave a wish</a>
       <ul class="wishes" id="wishes" aria-label="Wishes" hidden></ul>
     </div>
   </section>
@@ -1435,7 +1437,7 @@ we invite you to our wedding</p>
     'May your home always be warm, your table full, and your love easy.',
     'Here’s to the two of you, and every adventure still ahead.',
     'Congratulations! May each year together be sweeter than the last.',
-    'So happy for you both. Thank you for letting us share the day.'
+    'So happy for you both. Sending all our love for the big day.'
   ];
   let wishIdea = 0;
   $('wand').addEventListener('click', () => {
@@ -1493,7 +1495,7 @@ we invite you to our wedding</p>
         form.reset();
       }
     });
-  } else { $('guest-intro').textContent = 'We look forward to seeing you on the day.'; $('guest-intro').hidden = false; }
+  } else { $('guest-intro').textContent = 'Thank you for celebrating with us.'; $('guest-intro').hidden = false; }
 
   $('gift-note').textContent = WEDDING.giftNote;
   $('gift').addEventListener('click', () => { $('gift-dialog').showModal(); refreshAtmosphere(); });
