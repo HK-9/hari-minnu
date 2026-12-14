@@ -304,6 +304,7 @@
 
       <section class="panel" id="sec-schedule" aria-labelledby="h-schedule">
         <div class="panel-head"><div><h2 id="h-schedule">Schedule</h2><p>Shown in the order listed. The icon is optional.</p></div></div>
+        <label class="toggle" style="margin-bottom:1.25rem"><input type="checkbox" data-path="showSchedule" data-bool><span><strong>Show the schedule card on the invitation</strong><span class="hint">Turn off to hide the whole “Wedding day schedule” card. Your items below are kept.</span></span></label>
         <ul class="list" id="schedule"></ul>
         <p class="empty" id="schedule-empty">No schedule items yet.</p>
         <button type="button" class="btn quiet small add-row" id="add-schedule">Add item</button>
@@ -486,6 +487,7 @@
     d.envelopePhotos ??= {}; d.envelopePhotos.back ??= {src: '', alt: ''}; d.envelopePhotos.front ??= {src: '', alt: ''};
     for (const key of ['dressColors', 'schedule', 'photos']) if (!Array.isArray(d[key])) d[key] = [];
     d.preview = d.preview !== false;
+    d.showSchedule = d.showSchedule !== false;
     d.timeZone ||= 'Asia/Kolkata';
     return d;
   }

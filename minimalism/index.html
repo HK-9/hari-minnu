@@ -747,6 +747,7 @@ we invite you to our wedding</p>
   // Edit the live details in admin.html. Use ISO dates with the venue's UTC offset.
   const SAMPLE_WEDDING = {
     preview: true,
+    showSchedule: true,
     names: ['Name One', 'Name Two'],
     timeZone: 'Asia/Kolkata',
     inviteLine: 'Together with our families,\nwe invite you to our wedding',
@@ -786,6 +787,7 @@ we invite you to our wedding</p>
     const merged = {...SAMPLE_WEDDING};
     for (const key of ['timeZone','inviteLine','dressCode','rsvpUrl','guestbookUrl','replyEmail','music','giftNote','closingNote']) merged[key] = pick(key, isText);
     merged.preview = pick('preview', (value) => typeof value === 'boolean');
+    merged.showSchedule = pick('showSchedule', (value) => typeof value === 'boolean');
     merged.names = pick('names', (value) => Array.isArray(value) && value.length === 2 && value.every(isText));
     for (const key of ['dressColors','schedule','photos']) merged[key] = pick(key, Array.isArray);
     for (const key of ['ceremony','reception']) merged[key] = {...SAMPLE_WEDDING[key], ...(details[key] || {})};
@@ -924,6 +926,8 @@ we invite you to our wedding</p>
     $('swatches').hidden = false;
   }
 
+  // The admin can hide the whole schedule card; it shows unless explicitly turned off.
+  document.querySelector('.schedule-section').hidden = WEDDING.showSchedule === false;
   if (WEDDING.schedule.length) $('schedule').replaceChildren(...WEDDING.schedule.map(([clock,text,icon],index) => {
     const item = document.createElement('li'); item.style.setProperty('--i',index);
     const time = document.createElement('time'); time.className = 'tl-time'; time.dateTime = clock; time.textContent = clock;
