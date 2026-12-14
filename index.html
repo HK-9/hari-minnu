@@ -240,8 +240,19 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .add-calendar-toggle svg{width:18px;height:18px;flex:none}
   .add-calendar-toggle::after{content:"";width:6px;height:6px;margin:-3px 0 0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .2s,margin .2s}
   .add-calendar-toggle[aria-expanded="true"]::after{rotate:225deg;margin-top:3px}
-  .calendar-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;width:min(100%,380px)}
-  .calendar-choices[hidden]{display:none}
+  .calendar-choices{width:min(100%,380px)}
+  .calendar-choices[hidden],.calendar-step[hidden]{display:none}
+  .calendar-step{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+  .calendar-providers{grid-template-columns:1fr;gap:8px}
+  .providers-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .providers-back{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #f6efe659;border-radius:50%;background:transparent;color:var(--cream)}
+  .providers-back:hover{background:#f6efe61a}
+  .providers-back svg{width:18px;height:18px}
+  .providers-title{flex:1;min-width:0;margin-right:52px;font:400 16px/1.3 var(--serif);color:var(--cream);text-wrap:balance}
+  .provider{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 18px;border:1px solid #f6efe659;border-radius:10px;background:transparent;color:var(--cream);font:600 13px/1.2 var(--sans);letter-spacing:.04em;text-align:left;text-decoration:none;transition:background-color .2s,border-color .2s}
+  .provider:hover{background:#f6efe61a;border-color:var(--cream)}
+  .provider:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  .provider-note{font-weight:400;letter-spacing:0;color:#f6efe6bf}
   .calendar-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:10px 14px;border:1px solid #f6efe680;border-radius:10px;background:transparent;color:var(--cream);transition:background-color .2s,border-color .2s}
   .calendar-choice:hover{background:#f6efe61a;border-color:var(--cream)}
   .choice-event{padding-left:.18em;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
@@ -673,9 +684,21 @@ we invite you to our wedding</p>
         </div>
         <div class="add-calendar" id="add-calendar" hidden>
           <button type="button" class="add-calendar-toggle" id="calendar-toggle" aria-expanded="false" aria-controls="calendar-choices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add to calendar</button>
-          <div class="calendar-choices" id="calendar-choices" role="group" aria-label="Choose an event to add" hidden>
-            <button type="button" class="calendar-choice" data-ics="ceremony" hidden><span class="choice-event">Ceremony</span><span class="choice-date" data-ics-date="ceremony"></span></button>
-            <button type="button" class="calendar-choice" data-ics="reception" hidden><span class="choice-event">Reception</span><span class="choice-date" data-ics-date="reception"></span></button>
+          <div class="calendar-choices" id="calendar-choices" hidden>
+            <div class="calendar-step" id="calendar-events" role="group" aria-label="Choose an event to add">
+              <button type="button" class="calendar-choice" data-ics="ceremony" hidden><span class="choice-event">Ceremony</span><span class="choice-date" data-ics-date="ceremony"></span></button>
+              <button type="button" class="calendar-choice" data-ics="reception" hidden><span class="choice-event">Reception</span><span class="choice-date" data-ics-date="reception"></span></button>
+            </div>
+            <div class="calendar-step calendar-providers" id="calendar-providers" role="group" aria-labelledby="calendar-providers-title" hidden>
+              <div class="providers-head">
+                <button type="button" class="providers-back" id="calendar-back" aria-label="Back to events"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
+                <p class="providers-title" id="calendar-providers-title"></p>
+              </div>
+              <a class="provider" data-provider="google" target="_blank" rel="noopener">Google Calendar<span class="provider-note" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="provider" data-provider="outlook" target="_blank" rel="noopener">Outlook.com<span class="provider-note" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="provider" data-provider="office" target="_blank" rel="noopener">Office 365<span class="provider-note" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <button type="button" class="provider" data-provider="ics">Apple Calendar / other<span class="provider-note">.ics</span></button>
+            </div>
           </div>
         </div>
         <p class="date-note" id="date-note" hidden></p>
@@ -1370,31 +1393,61 @@ we invite you to our wedding</p>
       return {key,start,title,end: saved && saved > start ? saved : new Date(start.getTime() + 2*3600*1000)};
     });
   if (icsEvents.length) {
-    const toggle = $('calendar-toggle'), choices = $('calendar-choices');
-    const setOpen = (open) => { toggle.setAttribute('aria-expanded', String(open)); choices.hidden = !open; };
+    const toggle = $('calendar-toggle'), choices = $('calendar-choices'), eventsStep = $('calendar-events'), providers = $('calendar-providers');
+    let current = null;
+    const showStep = (eventKey) => {
+      current = eventKey ? icsEvents.find((item) => item.key === eventKey) : null;
+      eventsStep.hidden = Boolean(current); providers.hidden = !current;
+    };
+    const setOpen = (open) => { toggle.setAttribute('aria-expanded', String(open)); choices.hidden = !open; if (!open) showStep(null); };
+    const close = () => { setOpen(false); toggle.focus(); };
     $('add-calendar').hidden = false;
     toggle.addEventListener('click', () => setOpen(choices.hidden));
-    $('add-calendar').addEventListener('keydown', (event) => { if (event.key === 'Escape' && !choices.hidden) { setOpen(false); toggle.focus(); } });
+    $('add-calendar').addEventListener('keydown', (event) => { if (event.key === 'Escape' && !choices.hidden) close(); });
     document.addEventListener('click', (event) => { if (!choices.hidden && !$('add-calendar').contains(event.target)) setOpen(false); });
-    for (const {key,start,end,title} of icsEvents) {
-      const choice = document.querySelector(`[data-ics="${key}"]`);
-      document.querySelector(`[data-ics-date="${key}"]`).textContent = `${dateFormat(start,{weekday:'short', day:'numeric', month:'short'})} · ${timeText(start)}`;
+
+    const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g,'');
+    const isoUtc = (date) => date.toISOString().replace(/\.\d{3}Z$/,'Z');
+    const query = (params) => Object.entries(params).map(([key,value]) => `${key}=${encodeURIComponent(value)}`).join('&');
+    const cardLink = new URL('./', location.href).href;
+    const eventInfo = ({key,title}) => ({
+      summary: `${WEDDING.preview ? '[Sample] ' : ''}${pair} · ${title}`,
+      where: [real(WEDDING[key].venue), real(WEDDING[key].address)].filter(Boolean).join(', '),
+      details: `${title} of ${pair}. Invitation: ${cardLink}`
+    });
+    const providerUrl = {
+      google: (item, info) => `https://calendar.google.com/calendar/render?${query({action:'TEMPLATE', text:info.summary, dates:`${stamp(item.start)}/${stamp(item.end)}`, ctz:timeZone, location:info.where, details:info.details})}`,
+      outlook: (item, info) => `https://outlook.live.com/calendar/0/action/compose?${query({rru:'addevent', subject:info.summary, startdt:isoUtc(item.start), enddt:isoUtc(item.end), location:info.where, body:info.details})}`,
+      office: (item, info) => `https://outlook.office.com/calendar/0/action/compose?${query({rru:'addevent', subject:info.summary, startdt:isoUtc(item.start), enddt:isoUtc(item.end), location:info.where, body:info.details})}`
+    };
+    function downloadIcs(item) {
+      const {key,start,end,title} = item, info = eventInfo(item);
+      const field = (value) => value.replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/[;,]/g,'\\$&');
+      const text = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//Lavender Invitation//${title}//EN`,'METHOD:PUBLISH','BEGIN:VEVENT',
+        `UID:${key}-${stamp(start)}-${pair.replace(/[^a-z0-9]/gi,'').slice(0,32)}@lavender-invitation`, `DTSTAMP:${stamp(new Date())}`,
+        `DTSTART:${stamp(start)}`,`DTEND:${stamp(end)}`,`SUMMARY:${field(info.summary)}`,
+        ...(info.where ? [`LOCATION:${field(info.where)}`] : []),`DESCRIPTION:${field(info.details)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+      const file = URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));
+      const slug = WEDDING.names.map((name) => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).filter(Boolean).join('-') || 'wedding';
+      const download = document.createElement('a'); download.href = file; download.download = `${WEDDING.preview ? 'sample-' : ''}${slug}-${key}.ics`;
+      document.body.append(download); download.click(); download.remove();
+      setTimeout(() => URL.revokeObjectURL(file),1000);
+    }
+    for (const item of icsEvents) {
+      const choice = document.querySelector(`[data-ics="${item.key}"]`);
+      document.querySelector(`[data-ics-date="${item.key}"]`).textContent = `${dateFormat(item.start,{weekday:'short', day:'numeric', month:'short'})} · ${timeText(item.start)}`;
       choice.hidden = false;
       choice.addEventListener('click', () => {
-        const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g,'');
-        const field = (value) => value.replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/[;,]/g,'\\$&');
-        const where = [real(WEDDING[key].venue), real(WEDDING[key].address)].filter(Boolean).join(', ');
-        const text = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//Lavender Invitation//${title}//EN`,'BEGIN:VEVENT',
-          `UID:${key}-${stamp(start)}-${pair.replace(/[^a-z0-9]/gi,'').slice(0,32)}@lavender-invitation`, `DTSTAMP:${stamp(new Date())}`,
-          `DTSTART:${stamp(start)}`,`DTEND:${stamp(end)}`,`SUMMARY:${field(`${WEDDING.preview ? '[Sample] ' : ''}${pair} · ${title}`)}`,
-          ...(where ? [`LOCATION:${field(where)}`] : []),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
-        const file = URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));
-        const download = document.createElement('a'); download.href = file; download.download = `${WEDDING.preview ? 'sample-' : ''}${key}.ics`;
-        document.body.append(download); download.click(); download.remove();
-        setTimeout(() => URL.revokeObjectURL(file),1000);
-        setOpen(false); toggle.focus();
+        const info = eventInfo(item);
+        $('calendar-providers-title').textContent = `Add the ${item.key} to…`;
+        for (const link of providers.querySelectorAll('a[data-provider]')) link.href = providerUrl[link.dataset.provider](item, info);
+        showStep(item.key);
+        providers.querySelector('.provider').focus();
       });
     }
+    $('calendar-back').addEventListener('click', () => { const key = current?.key; showStep(null); document.querySelector(`[data-ics="${key}"]`)?.focus(); });
+    providers.querySelectorAll('a.provider').forEach((link) => link.addEventListener('click', () => setTimeout(() => setOpen(false))));
+    providers.querySelector('[data-provider="ics"]').addEventListener('click', () => { if (current) downloadIcs(current); close(); });
   }
 
   const rsvpUrl = siteUrl(WEDDING.rsvpUrl);
