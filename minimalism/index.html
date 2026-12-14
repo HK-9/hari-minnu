@@ -316,6 +316,13 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .choice{display:flex;align-items:center;gap:.55rem;min-height:44px}
   .choice input{accent-color:var(--accent);width:1rem;height:1rem}
 
+  /* Phones: keep edge flowers inside the page so they aren't clipped (desktop layout unchanged). */
+  @media(max-width:767px){
+    .flower-reception-left{left:-6.8%!important;width:30%!important}
+    .flower-reception-right{left:78%!important;top:21%!important;bottom:auto!important;width:23%!important}
+    .flower-schedule{left:74%!important;top:-19%!important;width:25%!important}
+    .guestbook-sprig{left:-4.5%;width:26%}
+  }
   @media(min-width:640px){
     .viewer-frame{padding:48px 16px 24px}
     .viewer-close{right:16px;top:16px}.viewer-count{left:16px;top:16px;padding:4px 12px;font-size:1.125rem}
@@ -581,8 +588,8 @@ we invite you to our wedding</p>
   </section>
 
   <section class="card-section reception-section" aria-labelledby="reception-title" data-live>
-    <span class="decor" style="left:-43.9%;top:22.8%;width:54.2%" aria-hidden="true"><span class="float" style="--dur:6s;--delay:.3s"><img src="flowers/lavender-corner.webp" alt="" decoding="async"></span></span>
-    <span class="decor" style="left:83.7%;bottom:5%;width:37.6%" aria-hidden="true"><span class="float" style="--dur:5.4s;--delay:.9s"><img src="flowers/lavender-spray-2.webp" alt="" decoding="async" style="scale:-1 1;rotate:-6deg;translate:14% 30%"></span></span>
+    <span class="decor flower-reception-left" style="left:-43.9%;top:22.8%;width:54.2%" aria-hidden="true"><span class="float" style="--dur:6s;--delay:.3s"><img src="flowers/lavender-corner.webp" alt="" decoding="async"></span></span>
+    <span class="decor flower-reception-right" style="left:83.7%;bottom:5%;width:37.6%" aria-hidden="true"><span class="float" style="--dur:5.4s;--delay:.9s"><img src="flowers/lavender-spray-2.webp" alt="" decoding="async" style="scale:-1 1;rotate:-6deg;translate:14% 30%"></span></span>
     <div class="card card-reception">
       <div class="card-stack">
         <h2 id="reception-title">Reception info</h2>
@@ -635,7 +642,7 @@ we invite you to our wedding</p>
   </section>
 
   <section class="card-section schedule-section" aria-labelledby="schedule-title" data-live>
-    <span class="decor" style="left:84.9%;top:-10%;width:40.8%" aria-hidden="true"><span class="float" style="--dur:5.2s;--delay:.9s"><img src="flowers/lavender-corner.webp" alt="" decoding="async" style="scale:-1 1;translate:16% -22%"></span></span>
+    <span class="decor flower-schedule" style="left:84.9%;top:-10%;width:40.8%" aria-hidden="true"><span class="float" style="--dur:5.2s;--delay:.9s"><img src="flowers/lavender-corner.webp" alt="" decoding="async" style="scale:-1 1;translate:16% -22%"></span></span>
     <div class="card card-schedule">
       <div class="card-stack">
         <h2 id="schedule-title">Wedding day schedule</h2>
