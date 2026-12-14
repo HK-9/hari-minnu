@@ -1,73 +1,70 @@
 ---
-name: Royal Purple Reception
-description: A gilded plum cover with a two-cat crest and a lavender paper insert.
+name: Lavender Wedding Invitation
+description: Lavender paper, illustrated cats, and a folding envelope lead into the wedding details.
 colors:
-  night: "#201426"
-  plum: "#34203d"
-  gold: "#d7b783"
-  cream: "#fcf0df"
-  muted: "#deccdf"
-  paper: "#f0e2f0"
-  ink: "#321f39"
+  wine: "#6b1a2c"
+  ink: "#4a1020"
+  accent: "#7d1f35"
+  velvet: "#6e1b2f"
+  violet: "#9a3349"
+  light: "#f8ecee"
+  paper: "#fcf8f3"
+  line: "#dfbcc2"
+  cream: "#f6efe6"
+  gold: "#b0894a"
 typography:
   display:
-    fontFamily: "Palatino Linotype, Palatino, Georgia, serif"
-    fontSize: "clamp(2.5rem, 7.7vw, 4.8rem)"
+    fontFamily: "Bodoni MT, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(36px,10.5vw,45px)"
     fontWeight: 400
-    lineHeight: 0.99
-    letterSpacing: "-0.033em"
+    lineHeight: 1.04
+  heading:
+    fontFamily: "Bodoni MT, Iowan Old Style, Georgia, serif"
+    fontSize: "20px"
+    fontWeight: 700
+    letterSpacing: ".03em"
   body:
-    fontFamily: "Georgia, serif"
+    fontFamily: "system-ui, sans-serif"
     fontSize: "1rem"
     lineHeight: 1.6
   label:
     fontFamily: "system-ui, sans-serif"
-    fontSize: "0.8rem"
+    fontSize: ".875rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.night}"
-    typography: "{typography.label}"
-    height: "46px"
-    padding: "0.62rem 1.12rem"
-  button-primary-hover:
-    backgroundColor: "{colors.cream}"
+  primary-action:
+    backgroundColor: "{colors.accent}"
+    textColor: "#ffffff"
+    rounded: "999px"
+    padding: ".55rem 1.4rem"
 ---
 
-# Design System: Royal Purple Reception
+# Lavender Wedding Invitation
 
 ## Overview
 
-**Creative North Star: "A gilded invitation after dark"**
-
-The invitation reads as two pieces of stationery: a patterned plum cover with an original cat crest, then a quiet lavender insert with the facts.
+The invitation opens like a piece of stationery. Watercolour lavender hydrangea sprays (owner-licensed art in `flowers/`, recoloured to wine) frame the cover and hero. Two replaceable, overlapping photo prints sit inside the envelope. The original cat pair appears in the seal, fallback envelope illustrations, and placeholder gallery.
 
 ## Colors
 
-Plum and night form the dark cover and surround. Antique gold is for ruling, ornaments, and the opening tab. Cream and mauve-tinted text sit on plum; the insert reverses to plum ink on lavender paper.
+Burgundy (#6b1a2c) grained paper carries off-white (#f6efe6) text. Deep wine cards (#4a1020) sit on it with cream text; light surfaces (cover card, calendar, guestbook, dialogs) keep wine text. Gold marks ornaments, the wax seal, and gift sparkles. Rose-wine hydrangeas replace the earlier lavender.
 
 ## Typography
 
-Palatino leads names and titles; Georgia carries the invitation copy. Small system sans-serif labels distinguish event facts and controls from the formal invitation language.
+Use the high-contrast serif for names and small uppercase section titles (20px, bold, 0.03em tracking) and the system family for prose, form fields, and controls. In the ceremony & reception card, the serif carries all content (dates, 12-hour times, venues, countdown numerals) and small tracked system-font caps (11-12px, 600 weight, ~0.18em, cream ≥90%) are the single label voice: event eyebrows, countdown units, and pill buttons.
 
 ## Layout
 
-Both faces center within a 53rem maximum width. The names stack with a separate ampersand. The date and time share a ruled row, with the venue and address spanning the width below them.
+The invitation is a single 480px column (900px from 768px) following the Minimalism reference's proportions: a "Save the date" header, the 283:328 envelope, then ceremony, gallery, reception, venues, dress code, schedule, guestbook, and gift sections. Info cards span 88% (max 420px, 560px on wide screens) with 10-13px corners, and hydrangea sprays float at their edges.
 
 ## Elevation & Depth
 
-Soft, downcast shadows lift the cover and insert off the night background. Inset rules and the cover's printed pattern define the surfaces.
-
-## Shapes
-
-The cover, insert, and opening tab have square corners. Curves belong to the cat crest, moon, and botanical ornaments.
+The cover and envelope cast soft downward shadows. The flap unfolds before the two prints clear the envelope in succession; the static state shows both prints already in place. After opening, the prints float vertically by eight pixels on 6.5s and 7s cycles. The envelope follows a 283:328 frame with the pocket starting 42.7% down. Hydrangea sprays float 8px on 5-6.5s cycles; stars and petals drift on the cover and hero. The gallery is a 3D coverflow with 1.1s transitions. The schedule line draws in on first view. The gift box bobs and sparkles; on hover or focus it pops while confetti and decorations fly up. Motion pauses offscreen, behind dialogs, or when the tab is hidden, and respects reduced-motion settings without adding visible controls.
 
 ## Components
 
-- **Opening tab:** Gold at rest, cream on hover, with a visible cream keyboard outline.
-- **Reception insert:** A lavender sheet with an inset rule and a plum definition list; secondary links use thin outlines.
+Information cards, a 3D coverflow gallery with a full-screen thumbnail viewer, a heart-marked calendar, a four-unit fixed-width countdown, framed ceremony and reception modules (stacked on phones, side by side from 768px) with "View map" pills that scroll to each venue map, an "Add to calendar" disclosure offering one .ics per event, a timeline with line icons, a white guestbook card with a wish-suggestion button, an animated gift box that opens a bottom-sheet dialog, and a spinning music disc shown only when music is configured.
 
 ## Do's and Don'ts
 
-- **Do** give display type and the cat crest space in the center.
-- **Don't** lay key text over the corner flowers or rely on ornamental graphics for event details.
+- **Do** keep the opening sequence focused on the envelope.
+- **Don't** reuse the reference's art, photos, branding, or music.

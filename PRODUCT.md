@@ -19,4 +19,4 @@ A digital wedding invitation the hosts can publish on a static website. Cats are
 - The first version uses editable placeholders for names and event details.
 - The hosts have not supplied an RSVP destination or map link. Optional links stay hidden until configured.
 - The [Minimalism Purple demo](https://chungdoi.com/en/templates/minimalism-purple/demo) is the reference for the revised guest flow. The revised invitation keeps distinct ceremony and reception sections and uses original visuals and code.
-- The earlier Royal Purple reception-only card remains available as a separate design.
+- The earlier Royal Purple reception-only card was retired; it remains in git history.
