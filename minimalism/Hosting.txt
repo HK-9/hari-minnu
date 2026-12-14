@@ -83,7 +83,8 @@ Fields (as stored in the `wedding.details` JSON)
      `{color: '#9a7fb4', name: 'Lilac'}`. Use an empty list to hide them.
    - Each `schedule` entry is [time, activity, optional icon]. Icons are
      'rings', 'glasses', 'cake', or 'music'.
-   - `story` is the "Our story" timeline: a list of chapters
+   - `story` is the "Our story" timeline, collapsed behind a short teaser
+     until a guest taps "Read our story". It is a list of chapters
      `{title, date, text, photo: {src, alt}}`, where only `text` (or a
      title) is needed. Without a saved list, the card shows the default
      chapters; an empty list hides the section, as does `showStory: false`.

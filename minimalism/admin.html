@@ -304,7 +304,7 @@
 
       <section class="panel" id="sec-story" aria-labelledby="h-story">
         <div class="panel-head"><div><h2 id="h-story">Our story</h2><p>Chapters appear in this order on a timeline between the event card and the gallery. Photos are optional; chapters without one get a numbered ornament.</p></div></div>
-        <label class="toggle" style="margin-bottom:1.25rem"><input type="checkbox" data-path="showStory" data-bool><span><strong>Show “Our story” on the invitation</strong><span class="hint">Turn off to hide the whole section. Your chapters below are kept.</span></span></label>
+        <label class="toggle" style="margin-bottom:1.25rem"><input type="checkbox" data-path="showStory" data-bool><span><strong>Show “Our story” on the invitation</strong><span class="hint">Guests see a short teaser and tap “Read our story” to open the timeline. Turn off to hide the whole section; your chapters below are kept.</span></span></label>
         <label class="field" style="max-width:280px"><span>The day you met</span><input type="date" data-path="metOn" id="met-on"><small class="hint">Shows a “Since we met” counter in years, months and days. Leave empty to hide it.</small></label>
         <hr class="divider">
         <h3>Chapters</h3>
@@ -451,12 +451,12 @@
   const ICONS = [['', 'No icon'], ['rings', 'Rings'], ['glasses', 'Glasses'], ['cake', 'Cake'], ['music', 'Music']];
   // Same defaults as the card (index.html SAMPLE_WEDDING) so an unsaved story edits what guests already see.
   const DEFAULT_STORY = [
-    ['A glance', 'Some stories begin with a hello. Ours began with a glance in a quiet corridor, when two strangers crossed paths without knowing that life had something beautiful planned for them.'],
-    ['Friendship', 'What started as a little curiosity slowly blossomed into friendship, endless conversations and a love that stood the test of time and distance.'],
+    ['A glance', 'Some stories begin with a hello. Ours began with a glance in a quiet corridor, when we crossed paths as two strangers, never knowing that life had something beautiful planned for us.'],
+    ['Friendship', 'What started as a little curiosity between us slowly blossomed into friendship, endless conversations and a love that stood the test of time and distance.'],
     ['Home', 'Through different cities, years of waiting, countless little adventures and two tiny paws that made our world a little fuller, we found home in each other.'],
-    ['Forever', 'Five years later, here we are, turning all those little moments into one beautiful forever.']
+    ['Forever', 'Five years later, here we are, turning all our little moments into one beautiful forever.']
   ].map(([title, text]) => ({title, date: '', text, photo: {src: '', alt: ''}}));
-  const DEFAULT_FINALE = 'A chance encounter, a thousand memories, and a lifetime yet to come.';
+  const DEFAULT_FINALE = 'A chance encounter, a thousand memories, and a lifetime together yet to come.';
   const config = window.WEDDING_SUPABASE;
 
   function showOnly(id) { for (const view of ['signin', 'setup-error', 'app']) $(view).hidden = view !== id; }
