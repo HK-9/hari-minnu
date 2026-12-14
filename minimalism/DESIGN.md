@@ -2,14 +2,15 @@
 name: Lavender Wedding Invitation
 description: Lavender paper, illustrated cats, and a folding envelope lead into the wedding details.
 colors:
-  ink: "#463457"
-  accent: "#604580"
-  velvet: "#604779"
-  violet: "#71538e"
-  light: "#f5eef7"
-  paper: "#fcf9f7"
-  line: "#cbbbd5"
-  cream: "#f4ece4"
+  wine: "#6b1a2c"
+  ink: "#4a1020"
+  accent: "#7d1f35"
+  velvet: "#6e1b2f"
+  violet: "#9a3349"
+  light: "#f8ecee"
+  paper: "#fcf8f3"
+  line: "#dfbcc2"
+  cream: "#f6efe6"
   gold: "#b0894a"
 typography:
   display:
@@ -41,11 +42,11 @@ components:
 
 ## Overview
 
-The invitation opens like a piece of stationery. Watercolour lavender hydrangea sprays (owner-licensed art in `flowers/`, recoloured to lilac) frame the cover and hero. Two replaceable, overlapping photo prints sit inside the envelope. The original cat pair appears in the seal, fallback envelope illustrations, and placeholder gallery.
+The invitation opens like a piece of stationery. Watercolour lavender hydrangea sprays (owner-licensed art in `flowers/`, recoloured to wine) frame the cover and hero. Two replaceable, overlapping photo prints sit inside the envelope. The original cat pair appears in the seal, fallback envelope illustrations, and placeholder gallery.
 
 ## Colors
 
-Ink plum (#463457) fills the information cards with cream text; the page is grained lavender paper. Gold marks ornaments and gift sparkles. Violet carries controls.
+Burgundy (#6b1a2c) grained paper carries off-white (#f6efe6) text. Deep wine cards (#4a1020) sit on it with cream text; light surfaces (cover card, calendar, guestbook, dialogs) keep wine text. Gold marks ornaments, the wax seal, and gift sparkles. Rose-wine hydrangeas replace the earlier lavender.
 
 ## Typography
 
