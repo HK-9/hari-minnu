@@ -50,7 +50,7 @@ Burgundy (#6b1a2c) grained paper carries off-white (#f6efe6) text. Deep wine car
 
 ## Typography
 
-Use the high-contrast serif for names and small uppercase section titles (20px, bold, 0.03em tracking) and the system family for prose, form fields, and controls.
+Use the high-contrast serif for names and small uppercase section titles (20px, bold, 0.03em tracking) and the system family for prose, form fields, and controls. In the ceremony & reception card, the serif carries all content (dates, 12-hour times, venues, countdown numerals) and small tracked system-font caps (11-12px, 600 weight, ~0.18em, cream ≥90%) are the single label voice: event eyebrows, countdown units, and pill buttons.
 
 ## Layout
 
@@ -62,7 +62,7 @@ The cover and envelope cast soft downward shadows. The flap unfolds before the t
 
 ## Components
 
-Information cards, a 3D coverflow gallery with a full-screen thumbnail viewer, a heart-marked calendar, a timeline with line icons, a white guestbook card with a wish-suggestion button, an animated gift box that opens a bottom-sheet dialog, and a spinning music disc shown only when music is configured.
+Information cards, a 3D coverflow gallery with a full-screen thumbnail viewer, a heart-marked calendar, a four-unit fixed-width countdown, framed ceremony and reception modules (stacked on phones, side by side from 768px) with "View map" pills that scroll to each venue map, an "Add to calendar" disclosure offering one .ics per event, a timeline with line icons, a white guestbook card with a wish-suggestion button, an animated gift box that opens a bottom-sheet dialog, and a spinning music disc shown only when music is configured.
 
 ## Do's and Don'ts
 

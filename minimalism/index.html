@@ -110,22 +110,26 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .card-ceremony{border-radius:13px;padding:36px 20px 40px}
   .card-ceremony .calendar,.card-ceremony .countdown{margin-top:0}
   .calendar-months{display:grid;gap:14px}
-  .venue-link{color:var(--cream);text-decoration:underline;text-decoration-color:#f6efe666;text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:4px;transition:text-decoration-color .2s}
-  .venue-link:hover{text-decoration-color:var(--cream)}
-  .venue-link:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  .venue-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0 18px 0 14px;border:1px solid #f6efe680;border-radius:999px;color:var(--cream);font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,border-color .2s}
+  .venue-link svg{width:16px;height:16px;flex:none}
+  .venue-link:hover{background:#f6efe61a;border-color:var(--cream)}
+  .venue-link:focus-visible,.add-calendar button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
   .venue{scroll-margin:24px}
   .venue:focus{outline:none}
   .card-stack{display:flex;flex-direction:column;align-items:center;gap:24px}
   .card-invite{font:16px/1.45 var(--serif);white-space:pre-line}
-  .event-block{display:flex;flex-direction:column;align-items:center;gap:16px}
-  .event-title{font:400 16px/1.45 var(--serif);color:var(--cream-soft);white-space:pre-line}
-  .event-title strong{display:block;font-weight:400;color:var(--cream-soft)}
-  .event-when{display:flex;flex-direction:column;align-items:center;gap:16px}
-  .event-meta{display:flex;justify-content:space-between;gap:12px;width:100%;max-width:180px;min-width:max-content;font-size:12px;text-transform:uppercase;white-space:nowrap;color:var(--cream-soft)}
-  .event-date{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--cream)}
-  .event-day{font:400 40px/1 var(--serif)}
-  .event-rule{width:1px;height:46px;background:#f4ece473}
-  .event-month{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:14px/1.2 var(--serif);text-transform:uppercase}
+  /* One label voice for the card: small tracked sans caps; everything else in the serif. */
+  .card-ceremony .label{padding-left:.2em;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f6efe6eb}
+  .events{display:grid;gap:14px;width:100%}
+  .event{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:24px 16px 20px;border:1px solid #f6efe640;border-radius:10px;background:#ffffff08}
+  .event .label{margin-bottom:2px}
+  .event .venue-link{margin-top:auto}
+  .event-when{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .event-date{font:400 17px/1.35 var(--serif);color:var(--cream);text-wrap:balance}
+  .event-time{font:400 32px/1.1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.01em;color:var(--cream);white-space:nowrap}
+  .event-venue{font:400 20px/1.3 var(--serif);color:var(--cream);overflow-wrap:anywhere}
+  .event-venue::before{content:"";display:block;width:32px;height:1px;margin:6px auto 14px;background:#f6efe659}
+  .event-address{max-width:28ch;margin-top:-4px;font:400 14px/1.5 var(--sans);color:#f6efe6d9;overflow-wrap:anywhere}
 
   /* Gallery */
   .gallery-section{display:flex;flex-direction:column;align-items:center;padding:40px 24px}
@@ -158,9 +162,12 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .viewer-thumbs svg,.viewer-thumbs img{width:100%;height:100%;object-fit:cover}
 
   /* Reception */
-  .countdown{display:flex;flex-direction:column;align-items:center;margin-top:16px}
-  .countdown h3{font:400 20px/1.2 var(--serif);text-transform:none;color:var(--cream-soft)}
-  .countdown p{margin-top:8px;font-size:.875rem;color:var(--cream-soft);font-variant-numeric:tabular-nums}
+  .countdown{display:grid;justify-items:center;gap:14px;width:100%;margin-block:4px}
+  .countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,320px);margin:0}
+  .cd-unit{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+  .cd-unit+.cd-unit{border-left:1px solid #f6efe633}
+  .cd-num{font:400 clamp(32px,10vw,44px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
+  .cd-label{padding-left:.18em;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#f6efe6d9}
   .calendar{width:min(312px,100%);max-width:100%;margin:12px auto 0;padding:8px clamp(8px,3vw,16px) 16px;overflow:hidden;border-radius:10px;background:var(--cream);color:var(--ink)}
   .calendar table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
   .calendar caption{padding:10px 0;border-bottom:1px solid #4a102045;font:400 25px/1.2 var(--serif)}
@@ -171,7 +178,18 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
   .calendar .marked{position:relative;display:inline-grid;place-items:center;width:26px;height:24px;color:white;font-size:11px;font-weight:700}
   .calendar .marked svg{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);filter:drop-shadow(0 1px 1px #00000026)}
   .calendar .marked span{position:relative}
-  .calendar-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;padding:0 8px;border:0;background:none;color:var(--cream);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+  .add-calendar{display:grid;justify-items:center;gap:12px;width:100%}
+  .add-calendar-toggle{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px 0 20px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 16px #1f050b4d;transition:background-color .2s}
+  .add-calendar-toggle:hover{background:#fff}
+  .add-calendar-toggle svg{width:18px;height:18px;flex:none}
+  .add-calendar-toggle::after{content:"";width:6px;height:6px;margin:-3px 0 0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .2s,margin .2s}
+  .add-calendar-toggle[aria-expanded="true"]::after{rotate:225deg;margin-top:3px}
+  .calendar-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;width:min(100%,380px)}
+  .calendar-choices[hidden]{display:none}
+  .calendar-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:10px 14px;border:1px solid #f6efe680;border-radius:10px;background:transparent;color:var(--cream);transition:background-color .2s,border-color .2s}
+  .calendar-choice:hover{background:#f6efe61a;border-color:var(--cream)}
+  .choice-event{padding-left:.18em;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+  .choice-date{font:400 16px/1.2 var(--serif)}
   .date-note{font-size:.875rem;color:var(--cream-soft)}
   .rsvp-row{display:flex;justify-content:center;margin-top:24px}
   .rsvp-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 28px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font-size:13px;letter-spacing:.025em;text-transform:uppercase;transition:transform .2s var(--ease)}
@@ -328,13 +346,10 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
     .envelope{--envelope-width:min(64.2%,380px)}.letter{border-width:8px}
     .hero h1 .name{font-size:92px}.hero h1 .big-amp{font-size:128px}
     .card-section{max-width:560px}
-    .card-invite,.event-title{font-size:20px}
-    .event-meta{max-width:210px;font-size:14px}
-    .event-day{font-size:46px}
-    .event-month{font-size:18px}
-    .event-block,.event-when{gap:20px}
+    .card-invite{font-size:20px}
+    .events{grid-template-columns:1fr 1fr}
+    .event-time{font-size:34px}
     .coverflow{max-width:600px;height:520px}.cf-arrow{display:grid}
-    .countdown p{font-size:1.125rem}
     .calendar{width:362px}.calendar th{font-size:11px}.calendar td{height:34px;font-size:13px}
     .calendar .marked{width:30px;height:28px;font-size:12px}
     .venue p{max-width:440px;font-size:14px}.venue-art{max-width:calc(560px - 14px)}.venue-map{width:calc(560px - 14px);height:380px}.directions{font-size:.875rem}
@@ -547,24 +562,43 @@ FORM: Section proportions and motion follow the Minimalism reference; art, colou
 we invite you to our wedding</p>
         <div class="calendar" id="calendar" hidden></div>
         <div class="countdown" id="countdown-block" hidden>
-          <h3 id="countdown-title">Countdown</h3>
-          <p id="countdown" aria-describedby="countdown-title"></p>
+          <h3 class="label" id="countdown-title">Countdown to the reception</h3>
+          <p class="countdown-units" id="countdown" role="timer" aria-labelledby="countdown-title">
+            <span class="cd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-label">Days</span></span>
+            <span class="cd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-label">Hours</span></span>
+            <span class="cd-unit"><span class="cd-num" data-unit="minutes">00</span><span class="cd-label">Min</span></span>
+            <span class="cd-unit"><span class="cd-num" data-unit="seconds">00</span><span class="cd-label">Sec</span></span>
+          </p>
         </div>
-        <div class="event-block">
-          <p class="event-title">Wedding ceremony<strong><a class="venue-link" href="#venue-ceremony" data-place="ceremony">[Ceremony venue]</a></strong></p>
-          <time class="event-when" data-event="ceremony">
-            <span class="event-meta"><span data-part="time">AT 00:00</span><span data-part="weekday">DAY</span></span>
-            <span class="event-date"><span class="event-day" data-part="day">00</span><span class="event-rule" aria-hidden="true"></span><span class="event-month"><span data-part="month">MONTH</span><span data-part="year">YEAR</span></span></span>
-          </time>
+        <div class="events">
+          <article class="event" aria-labelledby="event-ceremony-label">
+            <h3 class="label" id="event-ceremony-label">Ceremony</h3>
+            <time class="event-when" data-event="ceremony">
+              <span class="event-date" data-part="date">Weekday, 00 Month Year</span>
+              <span class="event-time" data-part="time">0:00 AM</span>
+            </time>
+            <p class="event-venue" data-place="ceremony">[Ceremony venue]</p>
+            <p class="event-address" data-card-address="ceremony" hidden></p>
+            <a class="venue-link" href="#venue-ceremony"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg>View map<span class="visually-hidden"> for the ceremony</span></a>
+          </article>
+          <article class="event" aria-labelledby="event-reception-label">
+            <h3 class="label" id="event-reception-label">Reception</h3>
+            <time class="event-when" data-event="reception">
+              <span class="event-date" data-part="date">Weekday, 00 Month Year</span>
+              <span class="event-time" data-part="time">0:00 PM</span>
+            </time>
+            <p class="event-venue" data-place="reception">[Reception venue]</p>
+            <p class="event-address" data-card-address="reception" hidden></p>
+            <a class="venue-link" href="#venue-reception"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg>View map<span class="visually-hidden"> for the reception</span></a>
+          </article>
         </div>
-        <div class="event-block">
-          <p class="event-title">Wedding reception<strong><a class="venue-link" href="#venue-reception" data-place="reception">[Reception venue]</a></strong></p>
-          <time class="event-when" data-event="reception">
-            <span class="event-meta"><span data-part="time">AT 00:00</span><span data-part="weekday">DAY</span></span>
-            <span class="event-date"><span class="event-day" data-part="day">00</span><span class="event-rule" aria-hidden="true"></span><span class="event-month"><span data-part="month">MONTH</span><span data-part="year">YEAR</span></span></span>
-          </time>
+        <div class="add-calendar" id="add-calendar" hidden>
+          <button type="button" class="add-calendar-toggle" id="calendar-toggle" aria-expanded="false" aria-controls="calendar-choices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add to calendar</button>
+          <div class="calendar-choices" id="calendar-choices" role="group" aria-label="Choose an event to add" hidden>
+            <button type="button" class="calendar-choice" data-ics="ceremony" hidden><span class="choice-event">Ceremony</span><span class="choice-date" data-ics-date="ceremony"></span></button>
+            <button type="button" class="calendar-choice" data-ics="reception" hidden><span class="choice-event">Reception</span><span class="choice-date" data-ics-date="reception"></span></button>
+          </div>
         </div>
-        <button type="button" class="calendar-link" id="calendar-download" hidden>Add to Calendar</button>
         <p class="date-note" id="date-note" hidden></p>
       </div>
     </div>
@@ -821,7 +855,6 @@ we invite you to our wedding</p>
   };
   const ceremony = parsedDate(WEDDING.ceremony.starts);
   const reception = parsedDate(WEDDING.reception.starts);
-  const receptionEnd = parsedDate(WEDDING.reception.ends);
   let timeZone = WEDDING.timeZone;
   try { new Intl.DateTimeFormat('en', {timeZone}); }
   catch (error) {
@@ -832,7 +865,13 @@ we invite you to our wedding</p>
   }
   const dateFormat = (date, options) => new Intl.DateTimeFormat('en-GB', {timeZone, ...options}).format(date);
   const dateText = (date) => dateFormat(date, {day:'numeric', month:'long', year:'numeric'});
-  const clockText = (date) => dateFormat(date, {hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+  const timeText = (date) => new Intl.DateTimeFormat('en-US', {timeZone, hour:'numeric', minute:'2-digit', hour12:true}).format(date).replace(/\s+/g, ' ');
+  const fullDate = (date) => `${dateFormat(date,{weekday:'long'})}, ${dateFormat(date,{day:'numeric'})} ${dateFormat(date,{month:'long'})} ${dateFormat(date,{year:'numeric'})}`;
+  // Saved text minus the sample placeholders; '' when only a placeholder is left.
+  const real = (value) => {
+    const text = (value || '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+    return /^(street address, city|ceremony venue|reception venue)$/i.test(text) ? '' : text;
+  };
   const siteUrl = (value) => {
     if (!value) return null;
     try { const url = new URL(value); if (url.protocol === 'https:') return url.href; }
@@ -851,25 +890,18 @@ we invite you to our wedding</p>
     for (const block of all(`[data-event="${key}"]`)) {
       if (!date) { block.hidden = true; continue; }
       block.dateTime = WEDDING[key].starts;
-      const parts = {
-        time: `At ${clockText(date)}`,
-        clock: clockText(date),
-        weekday: dateFormat(date,{weekday:'long'}),
-        day: dateFormat(date,{day:'2-digit'}),
-        month: dateFormat(date,{month:'long'}),
-        year: dateFormat(date,{year:'numeric'})
-      };
+      const parts = {date: fullDate(date), time: timeText(date)};
       block.querySelectorAll('[data-part]').forEach((el) => { el.textContent = parts[el.dataset.part]; });
     }
     all(`[data-place="${key}"]`).forEach((el) => { el.textContent = WEDDING[key].venue; });
-    const address = document.querySelector(`[data-address="${key}"]`);
+    const address = document.querySelector(`.venue [data-address="${key}"]`);
     address.textContent = WEDDING[key].address;
     address.hidden = !WEDDING[key].address;
+    // The invitation card shows the address only once it is finished: no placeholders or leftover brackets.
+    const cardAddress = document.querySelector(`[data-card-address="${key}"]`);
+    cardAddress.textContent = /[[\]]/.test(WEDDING[key].address || '') ? '' : real(WEDDING[key].address);
+    cardAddress.hidden = !cardAddress.textContent;
     // Real map from the saved address; the untouched sample placeholders keep the illustration.
-    const real = (value) => {
-      const text = (value || '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
-      return /^(street address, city|ceremony venue|reception venue)$/i.test(text) ? '' : text;
-    };
     const place = real(WEDDING[key].address) ? [real(WEDDING[key].venue), real(WEDDING[key].address)].filter(Boolean).join(', ') : '';
     const frame = document.querySelector(`[data-venue-map="${key}"]`);
     if (place) {
@@ -1052,26 +1084,46 @@ we invite you to our wedding</p>
       $('countdown-block').hidden = !left;
       if (!left) { clearInterval(timer); return; }
       const days = Math.floor(left/86400), hours = Math.floor(left/3600)%24, minutes = Math.floor(left/60)%60, seconds = left%60;
-      $('countdown').textContent = `${days} ${days === 1 ? 'day' : 'days'} ${hours} ${hours === 1 ? 'hour' : 'hours'} ${minutes} min ${String(seconds).padStart(2,'0')} sec`;
+      for (const [unit,value] of Object.entries({days,hours,minutes,seconds})) document.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2,'0');
     }
     if (reception.getTime() > Date.now()) timer = setInterval(tick,1000);
     tick();
-    if (receptionEnd && receptionEnd > reception) {
-      $('calendar-download').hidden = false;
-      $('calendar-download').addEventListener('click', () => {
+  } else console.error('Reception countdown and calendar are unavailable until a valid reception start is configured.');
+
+  // Add to calendar: one .ics per event with a valid start; a missing or invalid end falls back to two hours.
+  const icsEvents = [['ceremony',ceremony,'Wedding ceremony'],['reception',reception,'Wedding reception']]
+    .filter(([,start]) => start)
+    .map(([key,start,title]) => {
+      const saved = parsedDate(WEDDING[key].ends);
+      return {key,start,title,end: saved && saved > start ? saved : new Date(start.getTime() + 2*3600*1000)};
+    });
+  if (icsEvents.length) {
+    const toggle = $('calendar-toggle'), choices = $('calendar-choices');
+    const setOpen = (open) => { toggle.setAttribute('aria-expanded', String(open)); choices.hidden = !open; };
+    $('add-calendar').hidden = false;
+    toggle.addEventListener('click', () => setOpen(choices.hidden));
+    $('add-calendar').addEventListener('keydown', (event) => { if (event.key === 'Escape' && !choices.hidden) { setOpen(false); toggle.focus(); } });
+    document.addEventListener('click', (event) => { if (!choices.hidden && !$('add-calendar').contains(event.target)) setOpen(false); });
+    for (const {key,start,end,title} of icsEvents) {
+      const choice = document.querySelector(`[data-ics="${key}"]`);
+      document.querySelector(`[data-ics-date="${key}"]`).textContent = `${dateFormat(start,{weekday:'short', day:'numeric', month:'short'})} · ${timeText(start)}`;
+      choice.hidden = false;
+      choice.addEventListener('click', () => {
         const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g,'');
         const field = (value) => value.replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/[;,]/g,'\\$&');
-        const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lavender Invitation//Reception//EN','BEGIN:VEVENT',
-          `UID:${stamp(reception)}-${pair.replace(/[^a-z0-9]/gi,'').slice(0,32)}@lavender-invitation`, `DTSTAMP:${stamp(new Date())}`,
-          `DTSTART:${stamp(reception)}`,`DTEND:${stamp(receptionEnd)}`,`SUMMARY:${field(`${WEDDING.preview ? '[Sample] ' : ''}${pair} · Wedding reception`)}`,
-          `LOCATION:${field(`${WEDDING.reception.venue}, ${WEDDING.reception.address}`)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+        const where = [real(WEDDING[key].venue), /[[\]]/.test(WEDDING[key].address || '') ? '' : real(WEDDING[key].address)].filter(Boolean).join(', ');
+        const text = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//Lavender Invitation//${title}//EN`,'BEGIN:VEVENT',
+          `UID:${key}-${stamp(start)}-${pair.replace(/[^a-z0-9]/gi,'').slice(0,32)}@lavender-invitation`, `DTSTAMP:${stamp(new Date())}`,
+          `DTSTART:${stamp(start)}`,`DTEND:${stamp(end)}`,`SUMMARY:${field(`${WEDDING.preview ? '[Sample] ' : ''}${pair} · ${title}`)}`,
+          ...(where ? [`LOCATION:${field(where)}`] : []),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
         const file = URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));
-        const download = document.createElement('a'); download.href = file; download.download = `${WEDDING.preview ? 'sample-' : ''}reception.ics`;
+        const download = document.createElement('a'); download.href = file; download.download = `${WEDDING.preview ? 'sample-' : ''}${key}.ics`;
         document.body.append(download); download.click(); download.remove();
         setTimeout(() => URL.revokeObjectURL(file),1000);
+        setOpen(false); toggle.focus();
       });
-    } else console.error('Add to calendar needs a reception end time after the start time.');
-  } else console.error('Reception countdown and calendar are unavailable until a valid reception start is configured.');
+    }
+  }
 
   const rsvpUrl = siteUrl(WEDDING.rsvpUrl);
   const guestUrl = siteUrl(WEDDING.guestbookUrl);
