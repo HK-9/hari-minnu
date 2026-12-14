@@ -998,8 +998,22 @@ we invite you to our wedding</p>
   const timeText = (date) => new Intl.DateTimeFormat('en-US', {timeZone, hour:'numeric', minute:'2-digit', hour12:true}).format(date).replace(/\s+/g, ' ');
   const fullDate = (date) => `${dateFormat(date,{weekday:'long'})}, ${dateFormat(date,{day:'numeric'})} ${dateFormat(date,{month:'long'})} ${dateFormat(date,{year:'numeric'})}`;
   // Saved text minus the sample placeholders; '' when only a placeholder is left.
+  // Typing over part of a placeholder can leave a fragment behind ("Kerala" + "ress, city]"), so trim those too.
+  const PLACEHOLDERS = ['[Street address, city]', '[Ceremony venue]', '[Reception venue]'];
   const real = (value) => {
-    const text = (value || '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+    let text = value || '';
+    for (const placeholder of PLACEHOLDERS) text = text.split(placeholder).join(' ');
+    for (const placeholder of PLACEHOLDERS) {
+      for (let n = placeholder.length - 1; n >= 3; n--) {
+        const tail = placeholder.slice(-n);
+        if (text.endsWith(tail)) { text = text.slice(0, -n); break; }
+      }
+      for (let n = placeholder.length - 1; n >= 3; n--) {
+        const head = placeholder.slice(0, n);
+        if (text.startsWith(head)) { text = text.slice(n); break; }
+      }
+    }
+    text = text.replace(/\[[^\]]*\]/g, ' ').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
     return /^(street address, city|ceremony venue|reception venue)$/i.test(text) ? '' : text;
   };
   const siteUrl = (value) => {
@@ -1025,11 +1039,11 @@ we invite you to our wedding</p>
     }
     all(`[data-place="${key}"]`).forEach((el) => { el.textContent = WEDDING[key].venue; });
     const address = document.querySelector(`.venue [data-address="${key}"]`);
-    address.textContent = WEDDING[key].address;
+    // The untouched sample keeps its visible placeholder; anything else shows the cleaned address.
+    address.textContent = real(WEDDING[key].address) || WEDDING[key].address;
     address.hidden = !WEDDING[key].address;
-    // The invitation card shows the address only once it is finished: no placeholders or leftover brackets.
     const cardAddress = document.querySelector(`[data-card-address="${key}"]`);
-    cardAddress.textContent = /[[\]]/.test(WEDDING[key].address || '') ? '' : real(WEDDING[key].address);
+    cardAddress.textContent = real(WEDDING[key].address);
     cardAddress.hidden = !cardAddress.textContent;
     // Real map from the saved address; the untouched sample placeholders keep the illustration.
     const place = real(WEDDING[key].address) ? [real(WEDDING[key].venue), real(WEDDING[key].address)].filter(Boolean).join(', ') : '';
@@ -1363,7 +1377,7 @@ we invite you to our wedding</p>
       choice.addEventListener('click', () => {
         const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g,'');
         const field = (value) => value.replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/[;,]/g,'\\$&');
-        const where = [real(WEDDING[key].venue), /[[\]]/.test(WEDDING[key].address || '') ? '' : real(WEDDING[key].address)].filter(Boolean).join(', ');
+        const where = [real(WEDDING[key].venue), real(WEDDING[key].address)].filter(Boolean).join(', ');
         const text = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//Lavender Invitation//${title}//EN`,'BEGIN:VEVENT',
           `UID:${key}-${stamp(start)}-${pair.replace(/[^a-z0-9]/gi,'').slice(0,32)}@lavender-invitation`, `DTSTAMP:${stamp(new Date())}`,
           `DTSTART:${stamp(start)}`,`DTEND:${stamp(end)}`,`SUMMARY:${field(`${WEDDING.preview ? '[Sample] ' : ''}${pair} · ${title}`)}`,

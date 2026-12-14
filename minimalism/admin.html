@@ -557,9 +557,16 @@
     }
     renderColors(); renderSchedule(); renderStory(); renderEnvelope(); renderGallery(); renderMusic(); renderBrand(); renderMaps();
   }
-  // Same rule as the card: strip brackets; untouched sample placeholders count as empty.
+  // Same rule as the card: drop sample placeholders and fragments left from typing over one.
+  const PLACEHOLDERS = ['[Street address, city]', '[Ceremony venue]', '[Reception venue]'];
   const realText = (value) => {
-    const text = (value || '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+    let text = value || '';
+    for (const placeholder of PLACEHOLDERS) text = text.split(placeholder).join(' ');
+    for (const placeholder of PLACEHOLDERS) {
+      for (let n = placeholder.length - 1; n >= 3; n--) { if (text.endsWith(placeholder.slice(-n))) { text = text.slice(0, -n); break; } }
+      for (let n = placeholder.length - 1; n >= 3; n--) { if (text.startsWith(placeholder.slice(0, n))) { text = text.slice(n); break; } }
+    }
+    text = text.replace(/\[[^\]]*\]/g, ' ').replace(/[[\]]/g, '').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
     return /^(street address, city|ceremony venue|reception venue)$/i.test(text) ? '' : text;
   };
   let mapTimer;
