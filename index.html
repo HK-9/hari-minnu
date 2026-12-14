@@ -1383,15 +1383,19 @@ we invite you to our wedding</p>
   // Counts down to the wedding ceremony; once it has started the countdown hides (it never falls back to the reception).
   if (ceremony) {
     let timer;
+    // Each tick is scheduled just after the next whole second before the ceremony, so timer drift can't skip or double a second.
     function tick() {
-      const left = Math.max(0,Math.ceil((ceremony.getTime()-Date.now())/1000));
+      clearTimeout(timer);
+      const ms = ceremony.getTime() - Date.now();
+      const left = Math.max(0,Math.ceil(ms/1000));
       $('countdown-block').hidden = !left;
-      if (!left) { clearInterval(timer); return; }
+      if (!left) return;
       const days = Math.floor(left/86400), hours = Math.floor(left/3600)%24, minutes = Math.floor(left/60)%60, seconds = left%60;
       const values = {days,hours,minutes,seconds};
       const animate = !rollPaused && countdownOnScreen && motionEnabled() && !document.hidden;
       for (const [unit,value] of Object.entries(values)) renderUnit(document.querySelector(`[data-unit="${unit}"]`), String(value).padStart(2,'0'), animate);
       rollPaused = false;
+      timer = setTimeout(tick, (ms % 1000 || 1000) + 25);
     }
     // One readable value for assistive tech; the rolling digit faces are decorative.
     function renderUnit(slot, text, animate) {
@@ -1426,8 +1430,7 @@ we invite you to our wedding</p>
     let countdownOnScreen = false, rollPaused = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { countdownOnScreen = entry.isIntersecting; }).observe($('countdown-block'));
     // Coming back to the tab shows the current value straight away instead of replaying missed ticks.
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && timer) { rollPaused = true; tick(); } });
-    if (ceremony.getTime() > Date.now()) timer = setInterval(tick,1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && ceremony.getTime() > Date.now()) { rollPaused = true; tick(); } });
     tick();
   } else console.error('The countdown is unavailable until a valid ceremony start is configured.');
 
